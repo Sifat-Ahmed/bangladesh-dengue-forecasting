@@ -1,6 +1,7 @@
 # Does weather improve forecasts of dengue admissions in Bangladesh? A comparison across three horizons
 
 [![CI](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798536.svg)](https://doi.org/10.5281/zenodo.25798536)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data_&_Figures-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -80,6 +81,7 @@ research/
 
 ## License & Citation
 
+- **Archival Code & Results DOI (v1.0.0):** [`10.5281/zenodo.25798536`](https://doi.org/10.5281/zenodo.25798536)
 - **Code:** [MIT License](LICENSE)
 - **Figures and derived summary tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Citation metadata:** See [CITATION.cff](CITATION.cff)
