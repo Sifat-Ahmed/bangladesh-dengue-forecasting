@@ -30,7 +30,7 @@ We evaluate weather-assisted and history-only dengue hospital-admission forecast
 
 All prepared CC BY 4.0 and NASA POWER datasets used to verify the study are archived with full citations, license notices, and SHA-256 checksums (`SHA256SUMS.txt`):
 
-- **Google Drive Data Bundle:** `[ADD_GOOGLE_DRIVE_LINK_HERE]` *(upload `google_drive_data_bundle/` and replace this link)*
+- **Google Drive Data Bundle:** [Download prepared datasets, citations, and SHA-256 checksums](https://drive.google.com/drive/folders/1qAffksBVVHzr0vwe1V6TwTMd1D6czVfH?usp=drive_link)
 - **Upstream primary sources (full details in [SOURCES.md](research/path_a_round2_2026_12_29/SOURCES.md)):**
   - **Dengue admissions & ERA5 weather (2022–2026, CC BY 4.0):** Saha D & Sahajee Prachi P (2026), Mendeley Data V1, DOI [`10.17632/xmkrm5mpjt.1`](https://doi.org/10.17632/xmkrm5mpjt.1); companion comparison citation requested by compilers: Naher N (2026), DOI [`10.17632/z5mvwrfgsz.1`](https://doi.org/10.17632/z5mvwrfgsz.1).
   - **NASA POWER daily weather (2018–2026, unrestricted public reuse):** NASA Langley Research Center POWER Project (Daily API v2.9.7 and v2.10.6).
