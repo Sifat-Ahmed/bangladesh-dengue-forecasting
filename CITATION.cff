@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Ahmed
     given-names: Sifat
+    orcid: "https://orcid.org/0000-0002-9374-5663"
 repository-code: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
 url: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
 license: MIT
