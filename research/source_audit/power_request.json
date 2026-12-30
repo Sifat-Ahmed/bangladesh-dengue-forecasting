@@ -1,0 +1,5 @@
+{
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS2M&community=AG&longitude=90.4125&latitude=23.8103&start=20180101&end=20251031&format=JSON&time-standard=LST",
+  "status": 200,
+  "coordinates_basis": "Existing project central Dhaka coordinate; not confirmed original panel location"
+}

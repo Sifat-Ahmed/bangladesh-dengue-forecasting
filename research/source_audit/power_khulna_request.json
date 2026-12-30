@@ -1,0 +1,5 @@
+{
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS2M&community=AG&longitude=89.5403&latitude=22.8456&start=20180101&end=20251031&format=JSON&time-standard=LST",
+  "retrieved_utc": "2026-09-09T10:32:17.594961+00:00",
+  "coordinate_basis": "Declared candidate city point; matching grid values do not establish original exact coordinates"
+}
