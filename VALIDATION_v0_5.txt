@@ -1,0 +1,7 @@
+v0.5 frozen checks
+SEROTYPE_MEMORY_GATE=FAIL
+Selected case-memory validation log-RMSE=0.37538
+Selected case-memory test log-RMSE=1.41395
+Selected case-memory test total bias=-67.88%
+Bounded susceptibility validation selected q=0
+Intervention modules remain disabled.

@@ -1,0 +1,10 @@
+year,dominant_serotype,evidence_note,switch_from_previous_year
+2018,DENV2,historical predominant before 2019,
+2019,DENV3,DENV3 replacement/dominance,1.0
+2020,DENV3,continued dominance,0.0
+2021,DENV3,continued dominance,0.0
+2022,DENV3,Dhaka studies show overwhelming DENV3 dominance,0.0
+2023,DENV2,DENV2 replacement; WHO/primary studies,1.0
+2024,DENV2,Dhaka hospital cohort ~90% DENV2,0.0
+2025,UNKNOWN,2025 Chattogram human preprint supports local DENV2 predominance; nationwide unknown; earlier vector attribution was 2023,
+2026,DENV3,"IEDCR survey reported DENV3 ~91.6%, replacing DENV2",
