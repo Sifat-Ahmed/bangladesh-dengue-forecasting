@@ -1,0 +1,29 @@
+1. Hossain K, Chowdhury S, Shanta IS, et al. Spatio-temporal patterns of dengue in Bangladesh during 2019 to 2023: Implications for targeted control strategies. PLoS Negl Trop Dis. 2024. doi:10.1371/journal.pntd.0012503.
+2. World Health Organization. Dengue - Bangladesh. Disease Outbreak News. 11 August 2023. DON481.
+3. Karim MN, Munshi SU, Anwar N, Alam MS. Climatic factors influencing dengue cases in Dhaka city: a model for dengue prediction. Indian J Med Res. 2012. 136(1), 32–39. PMID 22885261.
+4. Sharmin S, Glass K, Viennet E, Harley D. Interaction of mean temperature and daily fluctuation influences dengue incidence in Dhaka, Bangladesh. PLoS Negl Trop Dis. 2015. doi:10.1371/journal.pntd.0003901.
+5. Hossain MP, Zhou W, Ren C, et al. Prediction of dengue annual incidence using seasonal climate variability in Bangladesh between 2000 and 2018. PLOS Glob Public Health. 2022. doi:10.1371/journal.pgph.0000047.
+6. Khondaker F, Kamrujjaman M. Climate-driven dengue forecasting in Bangladesh: Division-specific feature-set design and lag structure. arXiv. 2026. Preprint. arXiv:2604.18642v1.
+7. Haque MZ, Ahmed MR, Saha M, et al. Nationwide evaluation of district-informed bottom-up and direct national approaches for one-week-ahead forecasting of dengue hospital admissions in Bangladesh. BMC Public Health. 2026. doi:10.1186/s12889-026-30204-3.
+8. Finch E, Chang C, Kucharski AJ, et al. Climate variation and serotype competition drive dengue outbreak dynamics in Singapore. Nat Commun. 2025. doi:10.1038/s41467-025-66411-6.
+9. Hasan A, Zamil MF, Trina AT, et al. Resurgence of dengue virus serotype 2: Findings from the 2023 Bangladesh outbreak. Am J Trop Med Hyg. 2024. doi:10.4269/ajtmh.24-0229.
+10. WHO South-East Asia Region. Epidemiological Bulletin 23. 18 November 2026. Figure 1, p. 1. Bangladesh serotype surveillance reported by IEDCR.
+11. Saha D, Sahajee Prachi P. Daily district-level dengue hospitalisations, deaths and ERA5 weather in Bangladesh, 2022–2026. Mendeley Data, V1. 2026. doi:10.17632/xmkrm5mpjt.1.
+12. Naher N. An empirical study of dengue outbreaks in Bangladesh using visibility graph and feature-ranking analysis. Mendeley Data, V1. 2026. doi:10.17632/z5mvwrfgsz.1.
+13. prottoy94. Machine_Learning_Project. GitHub. Revision fdab7e07f8d6. github.com/prottoy94/Machine_Learning_Project.
+14. NASA POWER. Daily API documentation. power.larc.nasa.gov/docs/services/api/temporal/daily/.
+15. Mordecai EA, Cohen JM, Evans MV, et al. Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models. PLoS Negl Trop Dis. 2017. doi:10.1371/journal.pntd.0005568. Correction. 2022. doi:10.1371/journal.pntd.0010514.
+16. Caldwell JM, LaBeaud AD, Lambin EF, et al. Climate predicts geographic and temporal variation in mosquito-borne disease dynamics on two continents. Nat Commun. 2021. doi:10.1038/s41467-021-21496-7.
+17. Hyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts. 2021. Section 5.10, time series cross-validation. otexts.com/fpp3/tscv.html.
+18. Künsch HR. The jackknife and the bootstrap for general stationary observations. Ann Stat. 1989. doi:10.1214/aos/1176347265.
+19. Gneiting T, Raftery AE. Strictly proper scoring rules, prediction, and estimation. J Am Stat Assoc. 2007. doi:10.1198/016214506000001437.
+20. Shahrin L, Sarmin M, Alam T, et al. Progression of dengue during an outbreak (2024) in Dhaka, Bangladesh: a hospital based longitudinal study. Lancet Reg Health Southeast Asia. 2026. doi:10.1016/j.lansea.2026.100809.
+21. Biswas RSR, Moharar T, Karim MR, et al. Predominance of Den 2 and Den 3 serotypes during the 2025 dengue outbreak in Chattogram, Bangladesh: Implications for Public Health Preparedness. medRxiv. 2026. Preprint. doi:10.64898/2026.02.21.26346763.
+22. Johansson MA, Apfeldorf KM, Dobson S, et al. An open challenge to advance probabilistic forecasting for dengue epidemics. Proc Natl Acad Sci USA. 2019. doi:10.1073/pnas.1909865116.
+23. Hersbach H, Bell B, Berrisford P, et al. The ERA5 global reanalysis. Q J R Meteorol Soc. 2020. doi:10.1002/qj.3803.
+24. Zippenfenig P. Open-Meteo.com Weather API. Zenodo. 2023. doi:10.5281/zenodo.7970649.
+25. Bangladesh Bureau of Statistics. Population and Housing Census. 2022 Preliminary Report, Table 2.3, p. 6. July 2022.
+26. Bangladesh Bureau of Statistics. Population and Housing Census. 2022 National Report, vol. I, Table 3.1.4, p. 43. November 2023.
+27. Duan N. Smearing estimate: A nonparametric retransformation method. J Am Stat Assoc. 1983. doi:10.1080/01621459.1983.10478017.
+28. Bracher J, Ray EL, Gneiting T, Reich NG. Evaluating epidemic forecasts in an interval format. PLoS Comput Biol. 2021. doi:10.1371/journal.pcbi.1008618.
+29. Czado C, Gneiting T, Held L. Predictive model assessment for count data. Biometrics. 2009. doi:10.1111/j.1541-0420.2009.01191.x.

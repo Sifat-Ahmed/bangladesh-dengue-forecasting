@@ -1,0 +1,35 @@
+{
+  "inputs_and_code": {
+    "config/input_hashes.json": "14da657ca71668aa42f73d1598a0dfd084cd7a549cd0d94a25ad3e8a9cfb377e",
+    "requirements.txt": "3196e1b2ecf8303a13d475e13ee943bd971346a6b1cfaf0e480c4bdf72ed2974",
+    "research/paper_2026_12_28/build.py": "33e50f7a638fdecede40654a957459392ef69d00da1b92011737c3b18e5e676c",
+    "research/paper_2026_12_28/check_text.py": "54a6a8e5f6e873d216d604f3c19979b267ddf94bb5de44f5573777a8b4ec6024",
+    "research/paper_2026_12_28/figures.py": "194c630b12747ff1f7655a3706739577677dd0d9556b121bb50d0029a2f89f4b",
+    "research/paper_2026_12_28/layout.py": "51494121f7a76034f9cb37a95ed18b1fdb41e1e8bb29919e2cd3463d2c9297c4",
+    "research/paper_2026_12_28/replay.py": "d7d03fa56f49dfb8b9b796049234a5d5f02cbd66cb651a4318b0a55133c9f2c6",
+    "research/paper_2026_12_28/scores.py": "bb8a34e2e6d18873ba8a2b27bba651f3335c333f1af2309cd94f64392537caf9",
+    "research/paper_2026_12_28/sources.py": "97bd270bde57d96b2158534a19b3b06da0ae28fce7ec5ecfb90cf3bf35768248",
+    "research/paper_2026_12_28/test_paper.py": "0f8385f7c10b89a2b460e1cf0a977d867476f9ad78f4878920aa81c02c7cac00",
+    "research/paper_2026_12_28/test_replay.py": "dbe93a9c3019ff851f41ce702ff15ea2e11e220eb94c36d45af03751fdb1f7c2",
+    "research/review_2026_12_28/inputs/dengue_division_daily.csv": "e76b952a9326e23a81c8c84ae8fd176421957157fd475da0232323eef8f9ecd7",
+    "research/review_2026_12_28/inputs/dengue_national_daily.csv": "4bbf7cd299ea21e32d0b60edb99e781a326c47b279307f3f6db3ce8f4c06747e",
+    "research/review_2026_12_28/inputs/source_manifest.csv": "3c6daa050af82580cde6e85fe9b104b4ce287650b3ad91590e49834ca96e975f",
+    "research/review_2026_12_28/inputs/sources.json": "6f6fc8acc72913d404042f0f0d01c5cd3b6e48de2da42d6be48f01457a88137f",
+    "research/review_2026_12_28/national_check.csv": "80cced24a5de7f581eac992c845dfdeccc90647f72f85a1524ac2ec29a4735ff",
+    "research/review_2026_12_28/paired_folds.csv": "290b3c5a23b54a2f6458561f53944537ab39b21cb84c552f267c830e5eba5997",
+    "research/review_2026_12_28/summary.csv": "f4cacef7b4349c293a126f1daf835830a193744adde6fea66066be4a1620d121",
+    "src/climate_mechanism.py": "5d19bb3c9efae1487ed7226c6af9c6e3e8d30ece817c020f4419d5c7b9f16a64",
+    "src/dengue/data.py": "d67c20b8fed2368d926263266762c089cebd3a6fac31f269a36ab89a1dbfe917",
+    "src/dengue/fitting.py": "e3cf88aba7528a4556c3607b159071542b590e3f25c555a4177c4bf378cec90c",
+    "src/thermal.py": "57108597e505cb1896817c0a5372be700dcd7ed853e6c11df9925bf4bf8e19e4"
+  },
+  "outputs": {
+    "divisions.csv": "306fd88f87979a318de5c80059a55525d3dbdfd041a61c9d14402263786a10ff",
+    "paired.csv": "6163060f14e54abb4bee98471d83aa8e8ecb4715ccb3b98b2f43a023dcad2e8c",
+    "panel.csv": "f135ae553474d1d13ea27a19060ff1a9a881b1269c0cffad7f2cedf674a5f774",
+    "predictions.csv": "72bea0ea4db2ec6004c8b49270afc47aaf6bef26d896147293d8634175601b0e",
+    "scenarios.csv": "e92b886604037973c87f459e9da2eb9f28991f93c7210a9bb73df9caa4db877d",
+    "scores.csv": "afca6dab35befdb89d8ad74a4d06017b1d255a29504b7b623399eeaef2b1c231",
+    "years.csv": "dfceff858fcd12d03b84f333c9b118e448ce550ed92540270b238386233b5c62"
+  }
+}
