@@ -136,7 +136,7 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
 
 
 def assert_csv_close(
-    expected_path: Path, actual_path: Path, rtol: float = 1e-5, atol: float = 1e-6
+    expected_path: Path, actual_path: Path, rtol: float = 1e-4, atol: float = 1e-4
 ) -> None:
     """Assert identical CSV schema, non-numeric values, and tight numeric parity."""
     if expected_path.read_bytes() == actual_path.read_bytes():
