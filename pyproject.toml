@@ -53,7 +53,9 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 
 [tool.mypy]
-files = ["src/dengue", "src/thermal.py", "src/climate_mechanism.py", "scripts/reproduce_all.py"]
+files = ["src/dengue", "src/thermal.py", "src/climate_mechanism.py", "scripts/reproduce_all.py", "tests/test_reproduce_all.py"]
+mypy_path = ["src", "research/path_a_2026_12_29", "research/path_a_round2_2026_12_29", "research/paper_2026_12_28"]
+explicit_package_bases = true
 check_untyped_defs = true
 disallow_untyped_defs = true
 
