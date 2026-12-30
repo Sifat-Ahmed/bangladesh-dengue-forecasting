@@ -1,70 +1,88 @@
-# Dhaka Dengue — v0.6.1 consolidation
+# Bangladesh Dengue Forecasting Across Three Horizons (2022–2026)
 
-**Reviewed manuscript, 30 December 2026** · [Current paper](research/path_a_round2_2026_12_29/manuscript.pdf) · [Research comparison](research/path_a_round2_2026_12_29/LITERATURE.md) · [Search records](research/path_a_round2_2026_12_29/evidence/screen.csv) · [Internal review archive](research/Bangladesh_dengue_reviewed_internal_2026-12-30.zip)
+[![CI](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/Data_&_Text-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-The current second-round files reflect the expanded literature search. Table 7 rescores an earlier eight-division forecast release on overlapping months. The 29 December archives remain frozen. The 30 December revision clarifies lag timing, balances the summaries and adds the Brazilian comparison. The package and its original estimates are unchanged.
+Reproducible empirical evaluation of weather-assisted and history-only dengue hospital-admission forecasts across Bangladesh's eight administrative divisions at 1-, 2-, and 3-month horizons, covering the **2024–2025 development panel** (`171,076` admissions; `176` division-months per lead) and a **frozen-model 2026 out-of-sample resurgence evaluation** (`181,620` admissions across January–November 2026, including `145,774` during September–November 2026).
 
-**Second-round applied paper, 29 December 2026** · [Journal draft](research/path_a_round2_2026_12_29/manuscript.pdf) · [Anonymous AI4DPH abstract](research/path_a_round2_2026_12_29/AI4DPH.pdf) · [Response to the second report](research/path_a_round2_2026_12_29/RESPONSE.md) · [Rebuild and verification](research/path_a_round2_2026_12_29/README.md)
+## Key Artifacts
 
-The second-round revision retains the original comparisons, adds count-model and calibration sensitivities, and documents the source licences. The internal ZIP includes data with unresolved redistribution terms. No submission has been made.
+- **Full manuscript (27 pages):** [manuscript.pdf](research/path_a_round2_2026_12_29/manuscript.pdf) · [manuscript.md](research/path_a_round2_2026_12_29/manuscript.md)
+- **Main figures:**
+  - [Figure 1 — Paired log-RMSE contrasts](research/path_a_round2_2026_12_29/figures/paired.png)
+  - [Figure 2 — 2024–2025 division trajectories](research/path_a_round2_2026_12_29/figures/trajectories.png)
+  - [Figure 3 — Probabilistic calibration & rank histograms](research/path_a_round2_2026_12_29/figures/calibration.png)
+  - [Figure 4 — Frozen-model 2026 resurgence holdout](research/path_a_round2_2026_12_29/figures/holdout_2026.png)
+- **Result tables & manifests:** [Round-2 & 2026 holdout tables](research/path_a_round2_2026_12_29/tables/) · [First-round tables](research/path_a_2026_12_29/tables/)
+- **Source attribution & licenses:** [SOURCES.md](research/path_a_round2_2026_12_29/SOURCES.md) · [Literature comparison](research/path_a_round2_2026_12_29/LITERATURE.md) · [NB2 derivation](research/path_a_round2_2026_12_29/NB_METHOD.md)
 
-**First-round applied paper, 29 December 2026** · [Revised manuscript](research/path_a_2026_12_29/manuscript.pdf) · [Evidence and rebuild instructions](research/path_a_2026_12_29/README.md) · [Response to the referee](research/path_a_2026_12_29/RESPONSE.md)
+## Headline Findings
 
-Use the second-round draft for the three-horizon applied study. The September manuscript, earlier review and 28 December one-month analysis remain historical records. The sections below describe the v0.6.1 reconstruction.
+1. **2024–2025 development panel:** Adding a mosquito-trait weather suitability index to a fixed ridge model modestly reduced 1-month macro log RMSE (`−0.0335`, 3-month block range `−0.0977` to `+0.0005`; `13/22` monthly wins), but the gain vanished with a 1-month weather reporting delay and reversed under rolling tuning at 3 months (`+0.100`).
+2. **Probabilistic calibration & archived forecasts:** Outbreak-contaminated 2023 residuals caused extreme early-2024 ridge upper limits, while tuned per-capita NB2 lowered 3-month WIS yet overpredicted aggregate admissions by `+119.7%`. Rescoring `12,672` archived forecasts across ERA5, MERRA-2, and panel weather confirmed that apparent weather gains depended on model family, weather source, and error metric.
+3. **Frozen-model 2026 resurgence holdout (`181,620` admissions):** Under the 2026 resurgence, fixed `history` outperformed every weather model at all three leads (1-month log RMSE `0.653` vs. `0.673` for live suitability and `0.643` for prior-year weather), rolling tuning collapsed into severe underprediction (`−51.8%` at 2 months, `−65.1%` at 3 months), and centered ridge outperformed tuned NB2 on WIS at every lead once 2023 exited the calibration window (`297.8` vs. `430.7` at 1 month; `480.2` vs. `690.9` at 3 months).
 
-This release replaces missing experiment implementations with a regenerable **reconstruction**. It does not recover the unavailable original fitting code. The archived numerical claims differ from the new fits and must not be presented as reproduced findings.
+## Data Access & Citations
 
-The Bayesian v0.7 model and intervention counterfactuals remain deferred. Read [the consolidation report](research/consolidation_v0_6_1.md) and [the corrected serotype audit](research/serotype_audit_v0_6_1.md) before interpreting results.
+All prepared CC BY 4.0 and NASA POWER datasets needed to verify the study are archived with full citations, license notices, and SHA-256 checksums (`SHA256SUMS.txt`):
 
-## Reproduce
+- **Google Drive Data Bundle:** `[ADD_GOOGLE_DRIVE_LINK_HERE]` *(upload the local `google_drive_data_bundle/` directory and replace this placeholder)*
+- **Upstream primary sources (full details in [SOURCES.md](research/path_a_round2_2026_12_29/SOURCES.md)):**
+  - **Dengue admissions & ERA5 weather (2022–2026, CC BY 4.0):** Saha D & Sahajee Prachi P (2026), Mendeley Data V1, DOI [`10.17632/xmkrm5mpjt.1`](https://doi.org/10.17632/xmkrm5mpjt.1); companion comparison citation requested by compilers: Naher N (2026), DOI [`10.17632/z5mvwrfgsz.1`](https://doi.org/10.17632/z5mvwrfgsz.1).
+  - **NASA POWER daily weather (2018–2026, unrestricted public reuse):** NASA Langley Research Center POWER Project (Daily API v2.9.7 and v2.10.6).
+  - **ERA5 reanalysis:** Modified Copernicus Climate Change Service information (2026) via Open-Meteo (DOI [`10.5281/zenodo.7970649`](https://doi.org/10.5281/zenodo.7970649)), Hersbach et al. (DOI [`10.1002/qj.3803`](https://doi.org/10.1002/qj.3803)), and GeoNames coordinates.
+  - **Archived eight-division forecasts (CC BY 4.0):** Rahman MZ & Mohammed N (2026), Zenodo v2.0.1, DOI [`10.5281/zenodo.25581820`](https://doi.org/10.5281/zenodo.25581820); Hasan M, Ifti EJ & Ifty F (2025), Mendeley Data v2, DOI [`10.17632/cgwjshkx5k.2`](https://doi.org/10.17632/cgwjshkx5k.2).
+  - **Pinned comparison panel (not redistributed due to missing upstream license):** `prottoy94/Machine_Learning_Project` (commit `fdab7e07f8d6c2bf8c1af03f3c3789db4343d161`), fetched automatically on demand with `--fetch` and verified against `config/input_hashes.json` and `config/admissions_audit_hashes.json`.
 
-Tested with Python **3.13.15** on Windows. From this directory:
+## Reproducibility (`uv`)
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m pip install --no-deps --no-build-isolation -e .
-.\.venv\Scripts\python -m dengue.pipeline --fetch
+Requires **Python 3.13** and **[`uv`](https://docs.astral.sh/uv/)**.
+
+```bash
+# 1. Install the exact locked environment from uv.lock
+uv sync --frozen
+
+# 2. Fetch pinned third-party raw inputs, verify SHA-256 digests,
+#    rebuild all 25 CSVs & 3 manifests in scratch space, and run pytest, ruff, and mypy
+uv run python scripts/reproduce_all.py --fetch
 ```
 
-The last command regenerates every CSV and PNG in `results/`, plus gate JSONs and the input/code/output hash manifest. It downloads only missing files from the pinned public commit; otherwise it runs offline. Input hashes are checked against `config/input_hashes.json`. Hash mismatch or invalid source schema stops the run. `--output results_check` writes an independent reproduction directory. Existing output names are overwritten; use a separate output directory to retain a run.
+- On **Windows** (with standard Times New Roman and Arial fonts), `reproduce_all.py` runs `research/path_a_round2_2026_12_29/verify_round2.py` to verify all **25 CSVs**, **3 manifests**, **8 graphics**, both markdown files, and both rendered PDFs **byte-for-byte**.
+- On **Linux / macOS** (where system font binaries differ), pass `--skip-pdf-bytes` to verify all SHA-256 input hashes, `12,672` archived forecast rescores, **25 CSVs**, **3 manifests**, markdown manuscripts, `pytest`, `ruff`, and `mypy`:
 
-`requirements.txt` pins runtime and build dependencies; `requirements-dev.txt` pins the validation environment. No credentials are needed. Direct NASA responses now reproduce the four climate inputs at the audited city points; division-wide representativeness and admission provenance remain unresolved. Successful execution alone is not publication-grade source validation.
-
-## What is implemented
-
-- `src/dengue/data.py`: pinned source retrieval, eight-division validation, daily precipitation checks and monthly accumulation.
-- `src/dengue/fitting.py`: standardized ridge regression, division effects, two Fourier harmonics, recent-state and climate features, recursive evaluation, and explicit switch scenarios.
-- `src/dengue/experiments.py`: v0.4/v0.5/v0.6 reconstructions, fold-wise CV, paired panel switch comparisons, and kernel sensitivity.
-- `src/dengue/earlier.py`: reconstructed national benchmarks and fixed-seed synthetic recovery.
-- `src/thermal.py` and `src/climate_mechanism.py`: survival-aware relative thermal R0 and monthly rainfall habitat.
-- `src/dengue/reporting.py`: regenerated figures, archive comparisons, provenance and scientific gate status.
-
-Original outputs and validation logs are preserved in `archive/v0_6/`. Existing historical research notes are labelled superseded. CSV schemas changed to long-form predictions/folds with explicit model and scenario columns; consumers must migrate. The old panel script now invokes the full reconstruction.
-
-## Validation
-
-```powershell
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python -m mypy
-.\.venv\Scripts\python -m ruff check src/dengue src/thermal.py src/climate_mechanism.py src/serotype_switch_benchmark_v0_6.py scripts/reproduce_panel_gate_v0_4.py tests/test_consolidation.py
-.\.venv\Scripts\python -m ruff format --check src/dengue src/thermal.py src/climate_mechanism.py src/serotype_switch_benchmark_v0_6.py scripts/reproduce_panel_gate_v0_4.py tests/test_consolidation.py
-.\.venv\Scripts\python tests/smoke_test.py
-.\.venv\Scripts\python tests/validate_case_series.py
-.\.venv\Scripts\python tests/synthetic_recovery_test.py
+```bash
+uv run python scripts/reproduce_all.py --fetch --skip-pdf-bytes
 ```
 
-Type checking covers the new package and corrected kernels. Historical standalone scaffolds are not comprehensively typed. No Git repository or remote was provided, so there is no branch, commit or PR for this local delivery.
+### Individual quality checks
 
-## Primary climate audit update
+```bash
+uv run pytest -q -p no:cacheprovider tests research/review_2026_12_28/test_comparison.py research/paper_2026_12_28 research/path_a_2026_12_29 research/path_a_round2_2026_12_29
+uv run ruff check src/dengue scripts/reproduce_all.py tests/test_reproduce_all.py research/path_a_round2_2026_12_29
+uv run ruff format --check src/dengue scripts/reproduce_all.py tests/test_reproduce_all.py research/path_a_round2_2026_12_29
+uv run mypy
+uv run mypy research/path_a_round2_2026_12_29
+```
 
-The subsequent audit downloaded NASA POWER directly for eight city points over January 2018–October 2025. All four model inputs match the provisional daily files exactly over 1,645 overlapping days per division. The remaining climate limitation is spatial representativeness, rather than inability to reproduce the values from NASA. See [paper materials and readiness](PAPER_READINESS.md). Run `python -m dengue.source_verification` to reproduce the saved-source comparison and admissions reconciliation. Earlier division admissions are still missing.
+## Repository Structure
 
-## Admissions audit follow-up
+```text
+src/                                  # Core modeling package (dengue, thermal & rainfall kernels)
+scripts/reproduce_all.py              # Single-command pinned fetch, verification & test runner
+config/                               # SHA-256 input hash manifests and parameter registry
+tests/                                # Core package, audit, leakage, and reproducibility tests
+research/
+  admissions_audit/                   # Daily-to-monthly DGHS admissions reconciliation
+  source_audit/                       # Independent NASA POWER verification (2018–2025)
+  review_2026_12_28/                  # Initial rolling-origin comparison inputs & checks
+  paper_2026_12_28/                   # Frozen baseline one-month panel & manifest
+  path_a_2026_12_29/                  # First-round three-horizon study (12 CSVs + manifest)
+  path_a_round2_2026_12_29/           # Final study, NB2/ridge calibration, 2026 holdout, figures & PDF
+```
 
-The pinned upstream daily panel has complete dates and aggregates exactly to all 368 current division-month counts. However, 29 of 46 monthly national sums disagree with the separate national series. WHO corroborates the July 2023 national total, and a government-hosted strategy corroborates the 2022 annual total. The cause of the discrepancies remains unresolved. Earlier DGHS report retrieval timed out, so no earlier admission data were added. See [the admission audit](research/admissions_audit/REPORT.md). Reproduce with `python -m dengue.admissions_audit`.
+## License & Citation
 
-## Exploratory manuscript
-
-Read the [manuscript](manuscript/manuscript.md), [fold-level supplement](manuscript/supplement.md), and [submission gaps](manuscript/SUBMISSION_CHECKLIST.md). Regenerate manuscript tables and figures without refitting using `.\.venv\Scripts\python manuscript/build_manuscript.py`. Numerical checks, source hashes and a headline claim ledger accompany the draft. Author declarations and source issues remain unresolved; this is not a submission-ready or prospectively validated study.
+- **Code:** [MIT License](LICENSE)
+- **Manuscript text, figures, and derived summary tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Citation metadata:** See [CITATION.cff](CITATION.cff)

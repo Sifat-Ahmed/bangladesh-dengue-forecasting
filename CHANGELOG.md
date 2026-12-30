@@ -1,5 +1,11 @@
 # Changelog
 
+## Public reproducibility release & 2026 holdout — 2026-12-30
+
+- Integrated the frozen-model out-of-sample evaluation for November 2025–November 2026 (primary window January–November 2026: 88 division-months, 181,620 admissions; September–November 2026 surge: 145,774 admissions) as Table 8 and Figure 4 in the full journal manuscript (`manuscript.pdf`, 27 pages), while keeping all 2024–2025 tables and the 2-page workshop abstract byte-for-byte unchanged.
+- Added `holdout_2026.py`, hash-locked offline holdout inputs (`holdout/hashes.json`), `holdout_manifest.json`, and regression tests (`test_holdout_2026.py`), and extended `verify_round2.py` to rebuild and verify all 25 CSVs, three manifests, and eight figures.
+- Configured `uv` (`pyproject.toml` dependency groups, `.python-version`, `uv.lock`), byte-preserving `.gitattributes`, dual MIT/CC BY 4.0 `LICENSE`, `CITATION.cff`, typed end-to-end runner `scripts/reproduce_all.py` with tests, and GitHub Actions CI.
+
 ## Manuscript review — 2026-12-30
 
 - Defined the origin-based weather lags for the archived comparisons and reported the one-month results for all three sources and model families. The numerical tables are unchanged.
