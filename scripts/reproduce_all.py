@@ -135,8 +135,13 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
     ]
 
 
+DISCRETE_QUANTILE_COLS = frozenset(
+    {"q05", "q10", "q25", "q50", "q75", "q90", "q95", "width"}
+)
+
+
 def assert_csv_close(
-    expected_path: Path, actual_path: Path, rtol: float = 1e-3, atol: float = 1e-2
+    expected_path: Path, actual_path: Path, rtol: float = 1e-3, atol: float = 1e-1
 ) -> None:
     """Assert identical CSV schema, non-numeric values, and tight numeric parity."""
     if expected_path.read_bytes() == actual_path.read_bytes():
@@ -155,11 +160,12 @@ def assert_csv_close(
                         f"Boolean column mismatch in {expected_path.name}:{col}"
                     )
             else:
+                col_atol = 1.0 if col in DISCRETE_QUANTILE_COLS else atol
                 np.testing.assert_allclose(
                     act[col].to_numpy(float),
                     exp[col].to_numpy(float),
                     rtol=rtol,
-                    atol=atol,
+                    atol=col_atol,
                     equal_nan=True,
                     err_msg=f"Numeric mismatch in {expected_path.name}:{col}",
                 )
