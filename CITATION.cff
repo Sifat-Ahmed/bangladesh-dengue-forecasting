@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Does weather improve forecasts of dengue admissions in Bangladesh? A comparison across three horizons"
+message: "If you use this software, tables, or figures, please cite this repository and the upstream datasets documented in SOURCES.md."
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Sifat
+repository-code: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
+url: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
+license: MIT
+version: "0.6.1"
+date-released: "2026-12-30"
+keywords:
+  - dengue
+  - bangladesh
+  - epidemic-forecasting
+  - probabilistic-forecasting
+  - climate-epidemiology
+  - negative-binomial
+  - reproducibility
