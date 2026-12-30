@@ -1,0 +1,21 @@
+{
+  "holdout_inputs": {
+    "admissions_2022_2026.csv": "afba86d5a29f319d5a7a5c5516eec9ebd221934a50b0cf0ea07b4a69f8783749",
+    "era5_headquarters_2022_2026.csv": "6b7c580c99d557332de25964c30487600e68405763fc075a8b611ca4c2c2bd22",
+    "era5_monthly_2022_2026.csv": "8ec7c20608a52070f8ea5256b060bc58ad7934c0206500bc4d47aefbf0f0ebc1",
+    "power/power_barishal_202510_202611.json": "6e73b3d98cd60b1f8784ed15a3cb6c8d88bf4ba53349a96c1afa8e0242ef22d0",
+    "power/power_chattogram_202510_202611.json": "c050f2f294c8b3e25f159acca4f4536d195d2578be8f1a85f42a39eaaeab5f3b",
+    "power/power_dhaka_202510_202611.json": "0b53a315bacc9063b3f7d0ac40042cd561c5753ebffa68469cb49b9dfb7c8a47",
+    "power/power_khulna_202510_202611.json": "714620c3815a531bd0e62b710ef57f817735ad58c6e0d1d885a2bb116304b237",
+    "power/power_mymensingh_202510_202611.json": "883edeb5e66979a0302cc0f37ffd6ab5403e7bdcaae71ce0d474bb7a4779fd45",
+    "power/power_rajshahi_202510_202611.json": "2a7213efeb3c3e72f963b201ef40698fe5b5b8b3fd6d9cd05776a09fb84cd55c",
+    "power/power_rangpur_202510_202611.json": "8297d1a1edb8053c2dda0063269aba208adbd737917a49e7c16af1a3a2181a38",
+    "power/power_sylhet_202510_202611.json": "bae42f1feb0e7ddb04090fc2b8e8f76115fd1bc84a212cf409bf6c0578dc1e3e"
+  },
+  "upstream_mendeley_v1": {
+    "dengue_division_daily.csv": "bd32efa4d29586cf9baf17545328f00c5ee069573ccb661469eda8c8841a45e6",
+    "dengue_national_daily.csv": "7abccaf69bcd82f133f816cb07b1a9ee32fb2effb7d63a370860bffbe0851b6a",
+    "district_coordinates.csv": "8ff6904802c7475363807915b40f862d106e2e15772a73e4354bb1ac2e2b445c",
+    "weather_district_daily.csv": "5c5c532149213c493c3aa44f9307ed982c7487855aac1398fec2a01d043f18d6"
+  }
+}

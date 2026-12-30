@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "research/path_a_2026_12_29/tables/manifest.json": "ba76cf34354ae56f725839a06d983b1335392e5db1498142268b54a2620a7f7f",
+    "research/path_a_round2_2026_12_29/comparison2.py": "6a34aa49db906daeec3aac53aed435d0b49a420a8ee41fe10e04456af7d1975f",
+    "research/path_a_round2_2026_12_29/evidence/archived_points.csv": "06bc3dbffc7befaf4a350eaee2b4e883adcbcca8324163ae1dffb7e87530603b",
+    "research/path_a_round2_2026_12_29/evidence/matched_scores.csv": "2a66acbcc338626bb761001beef4d1f7659a0da939007140549ab74c0f570fe7",
+    "research/path_a_round2_2026_12_29/evidence/screen.csv": "fd2d59ecc108a0eb287e1b5e6329c83116c1f12a8b7120f81f83212f421e4638",
+    "research/path_a_round2_2026_12_29/extension.py": "c7c87caa86f3210cbe6c3b90f2ce5582ef362b54a45f417012a179620734d427",
+    "research/path_a_round2_2026_12_29/holdout_2026.py": "ae3b31e259b3d7b29be0db79d9972b35dc018293ab0378b1bba38a1cc617dcfe",
+    "research/path_a_round2_2026_12_29/literature.py": "b0fa9c7f9726b1caa5656ee0c0d3b4bb6fbd51431525e524e2afd473d5824c61",
+    "research/path_a_round2_2026_12_29/nb_modes.py": "6ca4918f5c5306408fdbf298eff35fa1616927d2a41913b4369460a3acb24635",
+    "research/path_a_round2_2026_12_29/overlap.py": "17183fe2e34bc9cc3f48a22d279324472e2a81fc7ef413821cca6f5b11b1d43c",
+    "research/path_a_round2_2026_12_29/paper.py": "710f1864a763e22c6c8240b141a11d26ad6bc02b0e1d91d10777a2f1460504d8",
+    "research/path_a_round2_2026_12_29/plots.py": "30af5e3fd193bb84f46f1ce7f63cccd94c3613585dc4baddf4c2abfc9eb817e1",
+    "research/path_a_round2_2026_12_29/press.py": "11780bfde68a0928cf19837910653e8a45c52fc3d48cc2192641b73e9dc2d89d",
+    "research/path_a_round2_2026_12_29/previous.py": "31aeaca6141aaec57e91e2fb952584753720a46d7a3149342fe54cd852d737ac",
+    "research/path_a_round2_2026_12_29/references.txt": "0f596abfdd79f06538a13025fbeab049e84adac140d71ba2a2142144eb3461c5",
+    "research/path_a_round2_2026_12_29/template.md": "d03d0b5b3903a813eb0184ef05643fd8c601ab46fbda0ad25711ab94d1aba438",
+    "research/path_a_round2_2026_12_29/test_holdout_2026.py": "f1e74f515889c7c755988a37b35eef4783a6b74c0cdbf0698b2c16bc2166238b",
+    "research/path_a_round2_2026_12_29/test_nb_modes.py": "976d166dfd81f5a3eff5aec1482354496e029fd744ce5e555ea45c6825f97929",
+    "research/path_a_round2_2026_12_29/test_overlap.py": "20248db810f4dac441f6b53162b17e0393f38e73ff48358c50d59108b1824437",
+    "research/path_a_round2_2026_12_29/test_polish.py": "d1d50e3aca6837dd77eeaa6cf95c5c92088ccedebcfa6ce08b7f7b2e9f822469",
+    "research/path_a_round2_2026_12_29/test_prior.py": "838d7633d9e545a241b494c46ce048e9062fe0f93ce5acd600e9950d84ebcc98",
+    "research/path_a_round2_2026_12_29/test_report.py": "d74e10b44e08446869f583b28d229ded092cb712475b39f17cb91e17ceb8b324",
+    "research/path_a_round2_2026_12_29/test_round2.py": "c0fd0b877dd182466b78dbf69cf91df9935fa22b3aff3967da97efb307c4060c",
+    "research/path_a_round2_2026_12_29/verify_round2.py": "c401f9d4fdb7112934f3267d8f2d55869ea5a898cc7ea8addddd53bb03a0c918",
+    "research/path_a_round2_2026_12_29/workshop.md": "e4ec8a0c178e9d2f31a82500579161e588c2313090dbc5054a68c321d7aa06a1"
+  },
+  "outputs": {
+    "contrasts.csv": "04e1dff5c336753cfc976bece4789b71ac18c3294d678527df993760479310f3",
+    "division.csv": "2d1d9d303a855d3f1ab39b5b13a5504334cb3adebe925d447283e6f20903d880",
+    "predictions.csv": "f61d9228ffcb9cf6e3883b29ee4dbc86f780316c5e0bdafabe8bc6256b194883",
+    "ranks.csv": "1e7a0f24646739fea165a228d4208dad61123d4e4c37d1cf4bea05893d5202ae",
+    "ridge_choices.csv": "f37e5221c1172f429f4287cd3d0fc20d879beb408907bfe09e7173fa0b5d955e",
+    "scores.csv": "4bd70825de0e1a9ce484b1297c660948e3c064953c240c29fa9e392493307f04",
+    "selection.csv": "9f25b2511f8ffd821d6a3f356c4149555e8af7ed42aa9ccb149fe72454fe1795",
+    "year.csv": "332c5836192e76dbab2b34cdc5fd6ae7912a548787905544f1bb0999d7e692f0"
+  }
+}

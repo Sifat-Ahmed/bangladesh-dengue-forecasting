@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "holdout/hashes.json": "958447d39e6bc223b37b0138c1de1e8a3e512f17d2f9410ba52e6bd55fad6bf6",
+    "holdout_2026.py": "ae3b31e259b3d7b29be0db79d9972b35dc018293ab0378b1bba38a1cc617dcfe"
+  },
+  "outputs": {
+    "holdout_2026_dist.csv": "cca51ccd0b74688f14c294b9ead4f64bdd93e74aea5ee2a2178da7787677becf",
+    "holdout_2026_dist_summary.csv": "c8344ea0f217f22b9021eee354e340f3c0d60464051833f9b421357712c45438",
+    "holdout_2026_paired.csv": "1cf75ccd34cbf125a2820bbcfef1097355ba436644f8521bd87c2a09e67fcd35",
+    "holdout_2026_points.csv": "90f7826f983319ff46b78009dd53979fb0618964dfcfc0256190763a0720fbb9",
+    "holdout_2026_summary.csv": "021135f48f9c0d1b7248ecd94362e9962ddf96b2662284d1999339f8657ca6e5"
+  }
+}
