@@ -49,7 +49,7 @@ def test_parse_args_env_and_draft_detection(tmp_path: Path) -> None:
 
     assert drafts_present(tmp_path) is False
     public_cmd = pytest_args("python", tmp_path)
-    assert "not journal_only_and_workshop" in public_cmd
+    assert "not journal_only_and_workshop and not test_published_outputs" in public_cmd
     assert "research/paper_2026_12_28/test_replay.py" in public_cmd
 
 

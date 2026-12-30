@@ -109,21 +109,29 @@ def run_step(args: Sequence[str], root: Path = ROOT) -> None:
 
 
 def pytest_args(py: str, root: Path = ROOT) -> list[str]:
-    """Build pytest arguments, automatically excluding draft-text checks if drafts are absent."""
+    """Build pytest arguments, excluding draft-text or legacy-archive checks if absent."""
     base = [py, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+    has_archive = (root / "archive").is_dir()
     if drafts_present(root):
+        extra = [] if has_archive else ["-k", "not test_published_outputs"]
         return [
             *base,
+            *extra,
             "tests",
             "research/review_2026_12_28/test_comparison.py",
             "research/paper_2026_12_28",
             "research/path_a_2026_12_29",
             "research/path_a_round2_2026_12_29",
         ]
+    expr = (
+        "not journal_only_and_workshop"
+        if has_archive
+        else "not journal_only_and_workshop and not test_published_outputs"
+    )
     return [
         *base,
         "-k",
-        "not journal_only_and_workshop",
+        expr,
         "tests",
         "research/review_2026_12_28/test_comparison.py",
         "research/paper_2026_12_28/test_replay.py",
