@@ -1,0 +1,2 @@
+# Preserve exact byte line endings so SHA-256 verification manifests match across Windows, macOS, and Linux.
+* -text
