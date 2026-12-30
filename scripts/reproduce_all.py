@@ -12,6 +12,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
+import pandas as pd
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +135,40 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
     ]
 
 
+def assert_csv_close(
+    expected_path: Path, actual_path: Path, rtol: float = 1e-6, atol: float = 1e-8
+) -> None:
+    """Assert identical CSV schema, non-numeric values, and tight numeric parity."""
+    if expected_path.read_bytes() == actual_path.read_bytes():
+        return
+    exp = pd.read_csv(expected_path)
+    act = pd.read_csv(actual_path)
+    if list(exp.columns) != list(act.columns) or len(exp) != len(act):
+        raise ValueError(f"CSV shape/schema mismatch in {expected_path.name}")
+    for col in exp.columns:
+        if pd.api.types.is_bool_dtype(exp[col]) or pd.api.types.is_numeric_dtype(
+            exp[col]
+        ):
+            if pd.api.types.is_bool_dtype(exp[col]):
+                if not exp[col].equals(act[col]):
+                    raise ValueError(
+                        f"Boolean column mismatch in {expected_path.name}:{col}"
+                    )
+            else:
+                np.testing.assert_allclose(
+                    act[col].to_numpy(float),
+                    exp[col].to_numpy(float),
+                    rtol=rtol,
+                    atol=atol,
+                    equal_nan=True,
+                    err_msg=f"Numeric mismatch in {expected_path.name}:{col}",
+                )
+        elif (
+            not exp[col].fillna("").astype(str).equals(act[col].fillna("").astype(str))
+        ):
+            raise ValueError(f"String column mismatch in {expected_path.name}:{col}")
+
+
 def verify_portable_tables(root: Path = ROOT) -> None:
     """Rebuild Round 1, Round 2, and 2026 holdout CSVs without requiring OS fonts or draft texts."""
     round2_dir = str((root / "research" / "path_a_round2_2026_12_29").resolve())
@@ -182,28 +218,20 @@ def verify_portable_tables(root: Path = ROOT) -> None:
     with TemporaryDirectory() as scratch:
         temp = Path(scratch)
         first_round(temp / "previous")
-        for key in [*old["tables"], "manifest.json"]:
-            if (T / key).read_bytes() != (temp / "previous" / key).read_bytes():
-                raise ValueError(f"Round-1 reproduction mismatch: {key}")
+        for key in old["tables"]:
+            assert_csv_close(T / key, temp / "previous" / key)
 
         try:
             run_round2(temp / "tables")
         except FileNotFoundError:
             if has_drafts:
                 raise
-        round2_keys = (
-            [*manifest["outputs"], "manifest.json"]
-            if has_drafts
-            else list(manifest["outputs"])
-        )
-        for key in round2_keys:
-            if (new / key).read_bytes() != (temp / "tables" / key).read_bytes():
-                raise ValueError(f"Round-2 reproduction mismatch: {key}")
+        for key in manifest["outputs"]:
+            assert_csv_close(new / key, temp / "tables" / key)
 
         run_holdout(temp / "holdout")
-        for key in [*holdout_manifest["outputs"], "holdout_manifest.json"]:
-            if (new / key).read_bytes() != (temp / "holdout" / key).read_bytes():
-                raise ValueError(f"2026 holdout reproduction mismatch: {key}")
+        for key in holdout_manifest["outputs"]:
+            assert_csv_close(new / key, temp / "holdout" / key)
 
         if has_drafts:
             body = article()

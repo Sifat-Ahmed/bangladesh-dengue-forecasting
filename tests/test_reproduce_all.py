@@ -9,6 +9,7 @@ import pytest
 
 from scripts.reproduce_all import (
     ROOT,
+    assert_csv_close,
     build_env,
     drafts_present,
     parse_args,
@@ -50,3 +51,15 @@ def test_parse_args_env_and_draft_detection(tmp_path: Path) -> None:
     public_cmd = pytest_args("python", tmp_path)
     assert "not journal_only_and_workshop" in public_cmd
     assert "research/paper_2026_12_28/test_replay.py" in public_cmd
+
+
+def test_assert_csv_close(tmp_path: Path) -> None:
+    a = tmp_path / "a.csv"
+    b = tmp_path / "b.csv"
+    c = tmp_path / "c.csv"
+    a.write_text("k,v,flag\nx,1.0000000,True\n", encoding="utf8")
+    b.write_text("k,v,flag\nx,1.0000001,True\n", encoding="utf8")
+    c.write_text("k,v,flag\nx,1.1000000,True\n", encoding="utf8")
+    assert_csv_close(a, b)
+    with pytest.raises(AssertionError):
+        assert_csv_close(a, c)
