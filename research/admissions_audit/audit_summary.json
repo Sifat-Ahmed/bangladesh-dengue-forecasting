@@ -1,0 +1,9 @@
+{
+  "upstream_rows": 11200,
+  "days_per_division": 1400,
+  "division_months": 368,
+  "all_monthly_aggregates_match": true,
+  "months_disagreeing_with_national": 29,
+  "earlier_panel_added": false,
+  "interpretation": "Differences predate monthly aggregation; original bulletin extraction and geography definitions remain unverified"
+}

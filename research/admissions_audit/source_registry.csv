@@ -1,0 +1,8 @@
+source,url,status,local_file,evidence_limit
+Pinned upstream daily panel,https://raw.githubusercontent.com/prottoy94/Machine_Learning_Project/fdab7e07f8d6c2bf8c1af03f3c3789db4343d161/Dataset.csv,downloaded,upstream_daily.csv,Secondary source; original bulletin extraction unavailable
+Government-hosted strategy,https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dghs/2024/12/1550b54ba5ed4987ad8ce9691568a768.pdf,downloaded and visually checked,guideline.pdf,Draft watermark; corroborates 2022 annual total only
+WHO DON481,https://www.who.int/emergencies/disease-outbreak-news/item/2023-DON481,downloaded,who_don481.html,Corroborates July 2023 national total; not full division panel
+PLOS spatial paper,https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012503,downloaded,plos_2019_2023.html,Monthly analysis stated for 2022/2023; availability points to DGHS
+DGHS historical archive,https://old.dghs.gov.bd/index.php/bd/home/5200-daily-dengue-status-report,connection timeout,,Earlier indexed report dates but no bytes retrieved
+DGHS December 2022 report,https://old.dghs.gov.bd/images/docs/vpr/20221231_dengue_all.pdf,unavailable via web; HTTP variant connection timeout,,No source content verified
+Current-domain legacy path,https://dghs.gov.bd/images/docs/vpr/20221231_dengue_all.pdf,HTTP 404,,No source content verified

@@ -1,0 +1,13 @@
+# Bangladesh division populations for the offset sensitivity
+
+The eight rows of `population.csv` reproduce the **enumerated** counts in the Bangladesh Bureau of Statistics (BBS), [*Population and Housing Census 2022, National Report*, volume I, table 3.1.4, column 2, printed p. 43, PDF p. 91](https://file-barisal.portal.gov.bd/uploads/a6503f1a-6d82-4d59-a289-a66f9d0d0eda/659/553/94b/65955394b989e469446965.pdf#page=91). They sum to **165,158,616** people, exactly the national count in table 3.1.3 on the same page. All eight division names match the admissions panel. The file uses no post-enumeration adjustments or population projections.
+
+BBS used a modified de facto census at midnight at the start of 15 June 2022. It generally counted people where they were staying, with exceptions such as travellers and people on duty, who were counted at their usual households ([sections 2.2–2.3, p. 25](https://file-barisal.portal.gov.bd/uploads/a6503f1a-6d82-4d59-a289-a66f9d0d0eda/659/553/94b/65955394b989e469446965.pdf#page=73)). BBS [dates the national report’s release to 28 November 2023](https://file-dhaka.portal.gov.bd/uploads/6b5cf828-0eac-4674-8baa-964766a799b1/66e/6a0/e91/66e6a0e914417533846212.pdf#page=68) (Rajbari district report, section 1.19).
+
+The [preliminary release on 27 July 2022](https://sid.gov.bd/pages/publications/69403199c4774958d7b45443) was available for the October 2023 forecast origin. The eight rows of `preliminary.csv` reproduce [BBS, *Population and Housing Census 2022, Preliminary Report*, table 2.3, column 2, printed p. 6](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/d9d2c443940a4f1fb6045854688eb6db.pdf). The total population column includes 85,957 people omitted from the sex breakdown because their data were incomplete. The eight counts sum to **165,158,616** people. The national total stayed the same in the final report, but BBS revised the division counts.
+
+Choose the census edition by the date the forecast is made. Use `preliminary.csv` for the October 2023 origin, including the three-month prediction for January 2024. Use `population.csv` from the end of November 2023 onward. Hold the selected counts fixed across all training and prediction months within each fit.
+
+This sensitivity tests how scaling expected admissions by division size affects predictions. Population change, referrals and cross-division care can all alter the population served by reporting hospitals. Reported admissions therefore cannot establish dengue incidence among residents.
+
+Sources accessed 29 December 2026.
