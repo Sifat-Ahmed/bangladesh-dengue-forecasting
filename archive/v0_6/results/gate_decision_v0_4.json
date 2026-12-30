@@ -1,0 +1,14 @@
+{
+  "version": "0.4",
+  "decision": "FAIL_CLIMATE_GATE",
+  "reason": "climate-enhanced families did not outperform state-only on held-out macro log-RMSE / raw RMSE, despite higher timing correlation",
+  "split": {
+    "selection_train": "2022",
+    "selection_validation": "2023",
+    "final_refit": "2022-2023",
+    "final_test": "2024-01 through 2025-10"
+  },
+  "best_amplitude_family": "state_only",
+  "best_dhaka_timing_family": "climate_only",
+  "next_requirement": "explicit immunity/serotype/reporting state + authoritative climate verification"
+}

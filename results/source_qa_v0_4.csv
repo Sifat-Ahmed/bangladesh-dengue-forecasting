@@ -1,0 +1,9 @@
+division,n_months,rainfall_input,rainfall_kernel,max_monthly_rain,source_status
+Barishal,46,verified mean daily mm,sum daily mm/month,1277.62,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Chattogram,46,verified mean daily mm,sum daily mm/month,1441.22,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Dhaka,46,verified mean daily mm,sum daily mm/month,630.18,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Khulna,46,verified mean daily mm,sum daily mm/month,693.63,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Mymensingh,46,verified mean daily mm,sum daily mm/month,954.3,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Rajshahi,46,verified mean daily mm,sum daily mm/month,416.53,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Rangpur,46,verified mean daily mm,sum daily mm/month,696.03,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved
+Sylhet,46,verified mean daily mm,sum daily mm/month,1554.74,four model inputs matched NASA POWER city-point series; division representation and admission provenance unresolved

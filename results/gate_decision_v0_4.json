@@ -1,0 +1,8 @@
+{
+  "status": "EXPLORATORY_RECONSTRUCTION",
+  "exact_historical_reproduction": false,
+  "interventions_enabled": false,
+  "bayesian_v0_7_started": false,
+  "independent_validation_passed": false,
+  "reason": "Original fit code missing; panel outcomes consumed; national serotype covariate spatially shared; city-point climate verified; admission provenance unresolved"
+}

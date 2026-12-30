@@ -1,0 +1,2 @@
+experiment,best_validation_q,interpretation,decision
+bounded_homotypic_susceptibility_modifier,0.0,"When immunity suppression was bounded to a plausible multiplicative form, validation selected no additional immunity penalty.",DO_NOT_IDENTIFY_IMMUNITY_FROM_CASES_ALONE
