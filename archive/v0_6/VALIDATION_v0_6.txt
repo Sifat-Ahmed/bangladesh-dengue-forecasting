@@ -1,0 +1,8 @@
+v0.6 frozen result
+SEROTYPE_SIGNAL_PRESENT=True
+MODEL_SELECTION_STABILITY=False
+Jan-Aug 2026 observed total=35846
+Simple state+switch predicted total=33042 (bias -7.82%, r=0.9963)
+Rolling-CV winner state+switch+shape predicted total=75276 (bias +110%)
+Do not promote the simple model post hoc.
+Intervention modules remain disabled.

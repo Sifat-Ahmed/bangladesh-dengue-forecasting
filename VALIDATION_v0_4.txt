@@ -1,0 +1,3 @@
+Frozen v0.4 metric checks passed.
+Decision: FAIL_CLIMATE_GATE
+Reason: state-only model remains superior for held-out amplitude/error; climate-only is superior for Dhaka timing correlation.

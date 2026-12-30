@@ -1,0 +1,9 @@
+year,admitted_cases,deaths,source_note
+2018,10148,28,compiled DGHS/WHO historical
+2019,101354,164,DGHS historical
+2020,1405,,DGHS; COVID-era reporting caveat
+2021,28429,105,DGHS historical
+2022,62382,281,DGHS historical
+2023,321179,1705,published final 2023 total used by WHO/clinical guideline; current dashboard has a revision discrepancy
+2024,101214,575,DGHS National Guideline for Clinical Management of Dengue
+2025,102861,413,DGHS-reported final total via year-end reporting; death total reported as 412/413 in different secondary summaries

@@ -1,0 +1,3 @@
+source,decision,reason
+realsamiul/MonarqAI dhaka weather/integrated file,REJECT,"2024-2025 meteorology becomes repeated constants (19.2 C, 84% RH, 0 rainfall) after 2023; not credible for validation."
+prottoy94/Machine_Learning_Project NASA-labeled division files,DEVELOPMENT ONLY,"Internally plausible and daily source files present, but exact NASA API provenance not documented in repository README; verify/re-pull directly for publication."

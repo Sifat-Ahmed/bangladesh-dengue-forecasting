@@ -1,0 +1,11 @@
+{
+  "version": "0.6",
+  "decision": "SEROTYPE_SIGNAL_PRESENT_MODEL_SELECTION_UNSTABLE",
+  "interventions_enabled": false,
+  "rolling_cv_winner": "state_switch_shape",
+  "best_2026_observed_performance": "state_switch",
+  "cherry_pick_prohibited": true,
+  "jan_aug_2026_consumed_as_test": true,
+  "reserved_future_temporal_holdout": "Sep-Dec 2026",
+  "next_step": "Bayesian hierarchical serotype/infection-order state with spatial validation"
+}

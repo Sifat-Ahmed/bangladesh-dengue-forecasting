@@ -1,0 +1,10 @@
+{
+  "version": "0.5",
+  "decision": "FAIL_SEROTYPE_MEMORY_GATE",
+  "interventions_enabled": false,
+  "reason": "case-derived serotype memory is temporally confounded and fails 2024-2025 held-out evaluation",
+  "current_best_predictive_benchmark": "v0.4 eight-division state-only model",
+  "test_reuse_rule": "2024-2025 have now been evaluated; do not use them for future hyperparameter/model selection",
+  "next_independent_validation": "partial 2026 and/or spatial holdout",
+  "next_model": "externally-informed primary/secondary infection state-space model"
+}

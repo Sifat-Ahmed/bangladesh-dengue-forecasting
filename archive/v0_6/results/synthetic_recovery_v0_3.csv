@@ -1,0 +1,2 @@
+optimizer_success,heldout_log_correlation,heldout_log_rmse,truth_phi,fit_phi,truth_beta_climate,fit_beta_climate,truth_rain_scale_mm,fit_rain_scale_mm
+True,0.9911160877193681,0.12960905344490148,0.3,0.3209218264790229,0.16,0.16268520911905834,11.0,9.931747429664116

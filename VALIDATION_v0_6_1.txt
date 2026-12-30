@@ -1,0 +1,35 @@
+v0.6.1 validation — 2026-09-09
+Python 3.13.15, Windows
+
+PASS: installable editable package and CLI pipeline
+PASS: pip check — no broken requirements
+PASS: pytest — 13 tests
+PASS: mypy — 9 source files (new package and corrected kernels)
+PASS: Ruff lint — changed package, kernels, compatibility entry points and synthetic test
+PASS: Ruff formatting — 14 files
+PASS: legacy host/vector smoke checks
+PASS: national monthly totals — all 2019–2025 anchors match
+PASS: legacy synthetic latent predictive recovery (latent correlation 0.99496, observed log RMSE 0.13147)
+PASS: canonical pipeline synthetic recovery
+PASS: all eight divisions' monthly rain verified against complete underlying daily records
+PASS: independent rerun — 26 CSVs and 5 PNGs identical by SHA-256
+PASS: all archived CSV/PNG names have regenerated active equivalents
+
+Scientific limits:
+- Original v0.4–v0.6 fitting routines unavailable; current outputs are reconstructions.
+- Historical numerical conclusions are not exactly reproduced; comparison CSV records differences.
+- Panel switch spatial folds share a single national transition and overlapping training sets.
+- No untouched temporal test was used; 2024/2025 and January–August 2026 are historical replays.
+- September–December 2026 remains untouched.
+- National 2025 serotype proportions unresolved; scenarios are not inferred probabilities.
+- Source climate NASA API provenance not independently verified.
+- v0.7 and interventions remain deferred.
+
+Delivery:
+- Existing folder was not a Git repository; no branch, commits, push or PR.
+- Added package structure, pyproject.toml, pinned requirements and .gitignore.
+- Original results/validation logs preserved in archive/v0_6.
+- Existing __pycache__ files left in place and ignored; no artifacts staged (no Git repository).
+- README.md, CHANGELOG.md and research/consolidation_v0_6_1.md updated.
+
+Follow-up validation: 17 pytest tests pass; mypy passes across 10 source files; new audit lint/format pass. NASA four-variable comparison passes across all eight divisions (52,640 exact matches). Audit responses verified by saved hashes. No Git branch/commit/push/PR; .gitignore unchanged. No new accidental artifacts staged.

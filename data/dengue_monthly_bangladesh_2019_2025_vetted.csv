@@ -1,0 +1,85 @@
+year,month_num,month,admitted_cases,source_note,data_status
+2019,1,January,38,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,2,February,18,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,3,March,17,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,4,April,58,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,5,May,193,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,6,June,1884,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,7,July,16253,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,8,August,52636,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,9,September,16856,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,10,October,8143,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,11,November,4011,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2019,12,December,1247,"Hossain et al. 2025 Health Science Reports, Table 1 (DGHS-derived)",reported
+2020,1,January,199,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,2,February,45,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,3,March,27,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,4,April,25,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,5,May,10,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,6,June,20,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,7,July,23,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,8,August,68,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,9,September,47,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,10,October,164,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,11,November,546,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2020,12,December,231,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,1,January,32,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,2,February,9,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,3,March,13,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,4,April,3,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,5,May,43,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,6,June,272,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,7,July,2286,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,8,August,7698,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,9,September,7841,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,10,October,5458,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,11,November,3567,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2021,12,December,1207,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,1,January,126,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,2,February,20,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,3,March,20,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,4,April,23,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,5,May,163,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,6,June,737,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,7,July,1571,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,8,August,3521,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,9,September,9911,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,10,October,21932,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,11,November,19334,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2022,12,December,5024,"Bangladesh Armed Forces Medical Journal 2025, Table I (DGHS-derived)",reported
+2023,1,January,566,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,2,February,166,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,3,March,111,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,4,April,143,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,5,May,1036,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,6,June,5956,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,7,July,43854,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,8,August,71976,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,9,September,79598,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,10,October,67769,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,11,November,40716,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2023,12,December,9288,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 321,179",reported
+2024,1,January,1055,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,2,February,339,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,3,March,311,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,4,April,504,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,5,May,644,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,6,June,798,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,7,July,2669,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,8,August,6521,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,9,September,18097,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,10,October,30879,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,11,November,29652,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2024,12,December,9745,"Bangladesh Armed Forces Medical Journal 2025, Table I; total 101,214",reported
+2025,1,January,1161,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,2,February,374,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,3,March,336,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,4,April,701,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,5,May,1773,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,6,June,5951,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,7,July,10684,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,8,August,10496,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,9,September,15866,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,10,October,22520,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,11,November,24530,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",reported
+2025,12,December,8469,"bdnews24 DGHS bulletins for Jan-Nov; December derived as annual total 102,861 minus Jan-Nov",derived_from_annual_minus_jan_nov

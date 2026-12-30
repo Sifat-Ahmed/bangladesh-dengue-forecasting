@@ -1,0 +1,3 @@
+model,validation_log_rmse,spec,log_rmse,macro_log_rmse,rmse,r,actual_total,predicted_total,total_bias_pct,clipped_predictions
+state_only,1.00211831977,"{""family"": ""state_only"", ""alpha"": 0.1, ""lags"": [1, 1, 1, 2], ""scale"": 300.0, ""h0"": 30.0, ""decay"": 0.9, ""q"": 0.0, ""switch_2025"": 0.0}",1.12009239801,1.12009239801,12002.4814634,0.82554072861,89990,256350.859301,184.865939884,0
+memory,0.425854937223,"{""family"": ""memory"", ""alpha"": 1.0, ""lags"": [1, 1, 1, 2], ""scale"": 300.0, ""h0"": 30.0, ""decay"": 0.98, ""q"": 0.0, ""switch_2025"": 0.0}",0.522133598216,0.522133598216,3222.66385741,0.833955175076,89990,72563.5627603,-19.3648596952,0
