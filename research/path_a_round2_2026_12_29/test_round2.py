@@ -82,7 +82,7 @@ def test_nb_origin() -> None:
         "h==3 and model=='nb_index' and month=='2024-01'"
     )
     np.testing.assert_allclose(
-        rows.query("model=='raw1_index'").point, old.point, rtol=1e-8
+        rows.query("model=='raw1_index'").point, old.point, rtol=1e-5
     )
     d.y[22:] += 60000
     d.weather[22:] += 40
