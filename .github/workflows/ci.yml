@@ -9,7 +9,10 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,5 +28,5 @@ jobs:
       - name: Fetch pinned external inputs and verify SHA-256 digests
         run: uv run python scripts/reproduce_all.py --fetch-only
 
-      - name: Run full test suite, portable CSV/manifest rebuild, lint, and type checks
+      - name: Run full test suite, byte-for-byte CSV rebuild, lint, and type checks
         run: uv run python scripts/reproduce_all.py --skip-pdf-bytes
