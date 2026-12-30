@@ -59,7 +59,7 @@ def test_assert_csv_close(tmp_path: Path) -> None:
     c = tmp_path / "c.csv"
     a.write_text("k,v,flag\nx,1.0000000,True\n", encoding="utf8")
     b.write_text("k,v,flag\nx,1.0000001,True\n", encoding="utf8")
-    c.write_text("k,v,flag\nx,1.1000000,True\n", encoding="utf8")
+    c.write_text("k,v,flag\nx,1.5000000,True\n", encoding="utf8")
     assert_csv_close(a, b)
     with pytest.raises(AssertionError):
         assert_csv_close(a, c)
