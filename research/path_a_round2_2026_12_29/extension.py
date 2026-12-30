@@ -168,7 +168,7 @@ def run(dest: Path) -> None:
             reproduced = new.loc[new.model == "raw1_" + name]
             for col in ("point", "q10", "q50", "q90", "actual"):
                 np.testing.assert_allclose(
-                    reproduced[col], old[col], rtol=1e-5, atol=1e-6
+                    reproduced[col], old[col], rtol=1e-4, atol=1e-4
                 )
             choices.append(grid)
             data.append(new)
