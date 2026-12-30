@@ -1,0 +1,48 @@
+1. Hossain K, Chowdhury S, Shanta IS, et al. Spatio-temporal patterns of dengue in Bangladesh during 2019 to 2023: Implications for targeted control strategies. PLoS Negl Trop Dis. 2024. doi:10.1371/journal.pntd.0012503.
+2. World Health Organization. Dengue - Bangladesh. Disease Outbreak News. 11 August 2023. DON481.
+3. Karim MN, Munshi SU, Anwar N, Alam MS. Climatic factors influencing dengue cases in Dhaka city: a model for dengue prediction. Indian J Med Res. 2012. 136(1), 32–39. PMID 22885261.
+4. Sharmin S, Glass K, Viennet E, Harley D. Interaction of mean temperature and daily fluctuation influences dengue incidence in Dhaka, Bangladesh. PLoS Negl Trop Dis. 2015. doi:10.1371/journal.pntd.0003901.
+5. Hossain MP, Zhou W, Ren C, et al. Prediction of dengue annual incidence using seasonal climate variability in Bangladesh between 2000 and 2018. PLOS Glob Public Health. 2022. doi:10.1371/journal.pgph.0000047.
+6. Islam J, Dowsett CK, Qi X, et al. Refining the suitable conditions index to predict dengue fever transmission in Bangladesh and Sri Lanka. Trop Med Health. 2026. 54:32. doi:10.1186/s41182-026-00908-8.
+7. Liu B, Hossain MF, Hossain S. A comparative evaluation of multiple machine learning approaches for forecasting dengue outbreaks in Bangladesh. Sci Rep. 2025. 15:35931. doi:10.1038/s41598-025-19752-7.
+8. Al Mobin M, Manara Begum A. Modelling climatic and temporal dynamics of dengue transmission in Bangladesh using deep learning models. PLOS Glob Public Health. 2026. 6:e0006405. doi:10.1371/journal.pgph.0006405.
+9. Haque MZ, Ahmed MR, Saha M, et al. Nationwide evaluation of district-informed bottom-up and direct national approaches for one-week-ahead forecasting of dengue hospital admissions in Bangladesh. BMC Public Health. 2026. doi:10.1186/s12889-026-30204-3.
+10. Khondaker F, Kamrujjaman M. Climate-driven dengue forecasting in Bangladesh: division-specific feature-set design and lag structure. R Soc Open Sci. 2026. 13:260746. doi:10.1098/rsos.260746.
+11. Shafin MH. Do climate covariates improve national-scale dengue forecasting beyond autoregressive and seasonal structure? A 15-year time-series analysis from Bangladesh. Research Square. 2026. Preprint, v1. doi:10.21203/rs.3.rs-9022720/v1.
+12. Islam R, Bhuiyan AH, Haque A, et al. Predicting dengue cases in Bangladesh using meteorological factors: a quasi-Poisson regression approach. BMC Public Health. 2026. doi:10.1186/s12889-026-30602-7.
+13. Fuad MM, Milki MS, Aziz RA. Tactical vs. strategic: An adaptable framework for horizon-dependent dengue forecasting using data-driven approaches with serotype and climate covariates in Bangladesh. PLoS One. 2026. 21:e0353069. doi:10.1371/journal.pone.0353069.
+14. Hossain S, Safa MM, Juthi NF, Tasnia N. Bayesian hybrid statistical and machine learning models for dengue forecasting in Bangladesh: Temporal and spatial analysis for an early warning system. medRxiv. 2025. Preprint. doi:10.1101/2025.09.14.25335716.
+15. Rahman MZ, Mohammed N. Monthly hospitalised dengue cases in Bangladesh (2017–2026) with division-level climate data, and code for leakage-free forecasting. Zenodo. 23 December 2026. Dataset and code, v2.0.1. doi:10.5281/zenodo.25581820.
+16. Hasan M, Ifti EJ, Ifty F. Monthly Division-Level Dengue Cases & Mortality with Climate and Environmental Indicators in Bangladesh (2020–2025). Mendeley Data. 2025. V2. doi:10.17632/cgwjshkx5k.2.
+17. Johansson MA, Reich NG, Hota A, Brownstein JS, Santillana M. Evaluating the performance of infectious disease forecasts: A comparison of climate-driven and seasonal dengue forecasts for Mexico. Sci Rep. 2016. 6:33707. doi:10.1038/srep33707.
+18. Sesay MM, Ngunyi A, Imboga H. Probabilistic forecasting of monthly dengue cases using epidemiological and climate signals: A BiLSTM-Negative Binomial Model versus Mechanistic and Count-Model Baselines. PLOS Glob Public Health. 2026. 6:e0005404. doi:10.1371/journal.pgph.0005404.
+19. Finch E, Chang CC, Kucharski A, Sim S, Ng LC, Lowe R. Climate variation and serotype competition drive dengue outbreak dynamics in Singapore. Nat Commun. 2025. doi:10.1038/s41467-025-66411-6.
+20. Hasan A, Zamil MF, Trina AT, et al. Resurgence of dengue virus serotype 2: Findings from the 2023 Bangladesh outbreak. Am J Trop Med Hyg. 2024. doi:10.4269/ajtmh.24-0229.
+21. WHO Regional Office for South-East Asia. Epidemiological Bulletin 23. 18 November 2026. Bangladesh, p. 1 and Figure 1. Historical GISAID and 2025 IEDCR data.
+22. Saha D, Sahajee Prachi P. Daily district-level dengue hospitalisations, deaths and ERA5 weather in Bangladesh, 2022–2026. Mendeley Data, V1. 2026. doi:10.17632/xmkrm5mpjt.1.
+23. Naher N. An empirical study of dengue outbreaks in Bangladesh using visibility graph and feature-ranking analysis. Mendeley Data, V1. 2026. doi:10.17632/z5mvwrfgsz.1.
+24. prottoy94. Machine_Learning_Project. GitHub. Revision fdab7e07f8d6. github.com/prottoy94/Machine_Learning_Project.
+25. NASA POWER. Daily API documentation. power.larc.nasa.gov/docs/services/api/temporal/daily/.
+26. Hersbach H, Bell B, Berrisford P, et al. The ERA5 global reanalysis. Q J R Meteorol Soc. 2020. doi:10.1002/qj.3803.
+27. Zippenfenig P. Open-Meteo.com Weather API. Zenodo. 2023. doi:10.5281/zenodo.7970649.
+28. Hyndman RJ, Athanasopoulos G. Forecasting: Principles and Practice. 3rd ed. OTexts. 2021. Section 5.10, time series cross-validation. otexts.com/fpp3/tscv.html.
+29. Mordecai EA, Cohen JM, Evans MV, et al. Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models. PLoS Negl Trop Dis. 2017. doi:10.1371/journal.pntd.0005568. Correction. 2022. doi:10.1371/journal.pntd.0010514.
+30. Caldwell JM, LaBeaud AD, Lambin EF, et al. Climate predicts geographic and temporal variation in mosquito-borne disease dynamics on two continents. Nat Commun. 2021. doi:10.1038/s41467-021-21496-7.
+31. Bangladesh Bureau of Statistics. Population and Housing Census. 2022 Preliminary Report, Table 2.3, p. 6. July 2022.
+32. Bangladesh Bureau of Statistics. Population and Housing Census. 2022 National Report, vol. I, Table 3.1.4, p. 43. November 2023.
+33. Tierney L, Kadane JB. Accurate approximations for posterior moments and marginal densities. J Am Stat Assoc. 1986. doi:10.1080/01621459.1986.10478240.
+34. Duan N. Smearing estimate: A nonparametric retransformation method. J Am Stat Assoc. 1983. doi:10.1080/01621459.1983.10478017.
+35. Gneiting T, Raftery AE. Strictly proper scoring rules, prediction, and estimation. J Am Stat Assoc. 2007. doi:10.1198/016214506000001437.
+36. Bracher J, Ray EL, Gneiting T, Reich NG. Evaluating epidemic forecasts in an interval format. PLoS Comput Biol. 2021. doi:10.1371/journal.pcbi.1008618. Correction. 2022. doi:10.1371/journal.pcbi.1010592.
+37. Czado C, Gneiting T, Held L. Predictive model assessment for count data. Biometrics. 2009. doi:10.1111/j.1541-0420.2009.01191.x.
+38. Künsch HR. The jackknife and the bootstrap for general stationary observations. Ann Stat. 1989. doi:10.1214/aos/1176347265.
+39. Shahrin L, Sarmin M, Alam T, et al. Progression of dengue during an outbreak (2024) in Dhaka, Bangladesh: a hospital based longitudinal study. Lancet Reg Health Southeast Asia. 2026. doi:10.1016/j.lansea.2026.100809.
+40. Biswas RSR, Moharar T, Karim MR, et al. Predominance of Den 2 and Den 3 serotypes during the 2025 dengue outbreak in Chattogram, Bangladesh: Implications for Public Health Preparedness. medRxiv. 2026. Preprint. doi:10.64898/2026.02.21.26346763.
+41. Nath SD, Reaz S, Tanmoy AM, et al. Dengue serotype shifts and lineage dynamics at two hospitals in Bangladesh, 2019–2025: a retrospective genomic study. medRxiv. 2026. Preprint, v2. doi:10.64898/2026.12.24.26371404.
+42. Roster K, Connaughton C, Rodrigues FA. Machine-Learning–Based Forecasting of Dengue Fever in Brazilian Cities Using Epidemiologic and Meteorological Variables. Am J Epidemiol. 2022. 191(10), 1803–1812. doi:10.1093/aje/kwac090.
+43. Tangprasert S. Multi-Horizon Dengue Case-Count Forecasting in Thailand: Model Comparisons, Climate Utility, and Predictive Uncertainty. Forecasting. 2026. 8:128. doi:10.3390/forecast8060128.
+44. Khamthong K, Phramrung K. Spatial representativeness matters for Climate-Driven Dengue Forecasting. PLoS Negl Trop Dis. 2026. 20:e0014270. doi:10.1371/journal.pntd.0014270.
+45. Beal MRW, Osorio J, Ciuoderis K, Hernandez-Ortiz JP, Block P. Forecasting dengue: Evaluating the role of hydroclimate information in subseasonal to seasonal prediction. GeoHealth. 2025. 9:e2024GH001325. doi:10.1029/2024GH001325.
+46. Campbell AM, Colón-González F, Quoc DK, et al. Performance evaluation of an operational dengue forecasting system (D-MOSS) in Vietnam. PLOS Glob Public Health. 2026. 6:e0005867. doi:10.1371/journal.pgph.0005867.
+47. Johansson MA, Apfeldorf KM, Dobson S, et al. An open challenge to advance probabilistic forecasting for dengue epidemics. Proc Natl Acad Sci USA. 2019. doi:10.1073/pnas.1909865116.
+48. Wu S, Meyer AG, Clemente L, et al. Ensemble approaches for short-term dengue fever forecasts: A global evaluation study. Proc Natl Acad Sci USA. 2025. 122:e2422335122. doi:10.1073/pnas.2422335122.
