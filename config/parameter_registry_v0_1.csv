@@ -1,0 +1,27 @@
+parameter,module,central_value,prior_or_range,unit,source,note
+human_incubation_days,human,5.9,fixed sensitivity 4-8,days,Mordecai/Huber temperature-dependent dengue framework,Initial prior; later broaden
+human_infectious_days,human,5.0,fixed sensitivity 3-7,days,Mordecai/Huber framework,Initial prior
+cross_immunity_duration_days,human_immunity,730,365-1095,days,Dhaka climate model template,Model comparison parameter
+ADE_multiplier,human_immunity,1.5,1-5,relative,Dhaka climate model template,Sensitivity/estimated; avoid over-identification
+bite_briere_c,vector_thermal,2.02e-4,literature uncertainty,1/(degree C^2 day),Mordecai et al.,Briere biting rate
+bite_Tmin,vector_thermal,13.35,literature uncertainty,degree C,Mordecai et al.,
+bite_Tmax,vector_thermal,40.08,literature uncertainty,degree C,Mordecai et al.,
+efd_briere_c,vector_thermal,8.56e-3,literature uncertainty,eggs-related,Mordecai et al.,Eggs laid per female/day
+efd_Tmin,vector_thermal,14.58,literature uncertainty,degree C,Mordecai et al.,
+efd_Tmax,vector_thermal,34.61,literature uncertainty,degree C,Mordecai et al.,
+dev_briere_c,vector_thermal,7.86e-5,literature uncertainty,1/(degree C^2 day),Mordecai et al.,Egg-to-adult development rate
+dev_Tmin,vector_thermal,11.36,literature uncertainty,degree C,Mordecai et al.,
+dev_Tmax,vector_thermal,39.17,literature uncertainty,degree C,Mordecai et al.,
+dengue_eip_briere_c,virus_thermal,6.65e-5,literature uncertainty,1/(degree C^2 day),Mordecai et al.,Extrinsic incubation rate
+dengue_eip_Tmin,virus_thermal,10.68,literature uncertainty,degree C,Mordecai et al.,
+dengue_eip_Tmax,virus_thermal,45.90,literature uncertainty,degree C,Mordecai et al.,
+wolbachia_MT,wolbachia_dhaka,~1.0,near 1; estimate with strong prior,probability,wAlbB2-Dhaka 2025,Complete observed maternal transmission in lab; field uncertainty retained
+wolbachia_CI,wolbachia_dhaka,~1.0,near 1; estimate with strong prior,probability,wAlbB2-Dhaka 2025,Complete observed CI in lab; field uncertainty retained
+wolbachia_fitness_ratio,wolbachia_dhaka,1.0,broad around 1,relative,wAlbB2-Dhaka 2025,No significant lab fitness cost; not proof of exactly 1 in field
+wolbachia_saliva_reduction,wolbachia_dhaka,0.927,"use as lab evidence, not direct q",fractional reduction,wAlbB2-Dhaka 2025,Proxy for transmission potential at day 14
+male_wolbachia_half_life,suppression,4,scenario uncertainty,days,NEJM correspondence 2026,"Operational persistence, not a universal biological constant"
+ox513a_competitiveness_brazil,self_limiting,0.031,0.025-0.036,relative,PLOS NTD Brazil field trial,Site-specific field estimate
+ox513a_competitiveness_panama,self_limiting,0.14,0.05-0.28,relative,Panama field trial,Site-specific field estimate
+hospitalized_episode_cost,economics,479.02,public/private range 341.67-567.12,2023 USD,Dhaka cost-of-illness study,Inflate/convert in economic analysis
+sit_cost_per_10000_high_utilization,economics,41.06,scenario range,"USD per 10,000 released males",Havana microcosting 2025,Transferability to Dhaka uncertain
+sit_cost_per_10000_low_utilization,economics,110.12,scenario range,"USD per 10,000 released males",Havana microcosting 2025,17% capacity case
