@@ -157,15 +157,23 @@ def test_nb2_discrete_quantile_boundary(capsys: pytest.CaptureFixture[str]) -> N
             }
         ]
     )
-    rebuilt_boundary = legacy.assign(model="raw1_index", point=mu_shift, q50=7294.0)
+    rebuilt_boundary = legacy.assign(
+        model="raw1_index",
+        point=mu_shift,
+        q10=float(nbinom.ppf(0.10, size_ref, p_shift)),
+        q50=7294.0,
+        q90=float(nbinom.ppf(0.90, size_ref, p_shift)),
+    )
     _assert_nb2_parity(rebuilt_boundary, legacy)
     captured = capsys.readouterr().out
     assert "Chattogram" in captured and "CDF(7293)" in captured
 
-    # A 2-count jump or a non-boundary 1-count jump (far from the CDF threshold) must fail strictly.
-    with pytest.raises(
-        AssertionError, match="Unexpected NB2 discrete quantile mismatch"
-    ):
+    # Changing q50 from 7293 to 7294 with IDENTICAL fitted parameters must fail strictly.
+    with pytest.raises(AssertionError, match="does not match nbinom.ppf"):
+        _assert_nb2_parity(legacy.assign(model="raw1_index", q50=7294.0), legacy)
+
+    # A 2-count jump or a non-boundary 1-count jump must also fail strictly.
+    with pytest.raises(AssertionError):
         _assert_nb2_parity(legacy.assign(model="raw1_index", q50=7295.0), legacy)
     small_p = 1.5 / (1.5 + 2.0)
     small_q50 = float(nbinom.ppf(0.50, 1.5, small_p))
@@ -176,9 +184,7 @@ def test_nb2_discrete_quantile_boundary(capsys: pytest.CaptureFixture[str]) -> N
         q50=small_q50,
         q90=float(nbinom.ppf(0.90, 1.5, small_p)),
     )
-    with pytest.raises(
-        AssertionError, match="Unexpected NB2 discrete quantile mismatch"
-    ):
+    with pytest.raises(AssertionError):
         _assert_nb2_parity(
             small_legacy.assign(model="raw1_index", q50=small_q50 + 1.0),
             small_legacy,

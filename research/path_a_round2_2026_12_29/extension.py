@@ -152,13 +152,15 @@ NB2_QUANTILE_LEVELS: tuple[tuple[str, float], ...] = (
 
 
 def _assert_nb2_parity(
-    reproduced: pd.DataFrame, old: pd.DataFrame, boundary_tol: float = 1e-3
+    reproduced: pd.DataFrame, old: pd.DataFrame, boundary_tol: float = 1e-4
 ) -> None:
-    """Verify legacy vs rebuilt NB2 parity, permitting only verified 1-count CDF boundary jumps.
+    """Verify legacy vs rebuilt NB2 parity with strict quantile self-consistency.
 
-    Keeps continuous point estimates, dispersion, and actuals strict while logging
-    keys, parameters, and neighboring CDF values for any discrete integer quantile
-    mismatch (see issue #12).
+    Every rebuilt discrete quantile must equal ``nbinom.ppf`` evaluated at its own
+    fitted ``(mu, size)`` so a tampered quantile with identical parameters fails
+    strictly. Cross-platform 1-count mismatches are allowed only when the fitted
+    parameters shift the discrete CDF across ``level`` within ``boundary_tol``
+    (see issue #12).
     """
     keys = ["month", "division"]
     rep = reproduced.set_index(keys).sort_index()
@@ -178,17 +180,28 @@ def _assert_nb2_parity(
             atol=1e-4,
         )
 
+    rep_mu = rep["point"].to_numpy(float)
+    rep_size = rep["size"].to_numpy(float)
+    rep_prob = rep_size / (rep_size + rep_mu)
+
     for col, level in NB2_QUANTILE_LEVELS:
         new_q = rep[col].to_numpy(float)
         old_q = ref[col].to_numpy(float)
+        # Every rebuilt quantile must be justified by its own fitted (mu, size).
+        expected_new_q = np.asarray(nbinom.ppf(level, rep_size, rep_prob), float)
+        np.testing.assert_array_equal(
+            new_q,
+            expected_new_q,
+            err_msg=f"Rebuilt NB2 {col} does not match nbinom.ppf of its own fitted parameters",
+        )
         diff = np.abs(new_q - old_q)
         bad_idx = np.flatnonzero(diff > 0)
         for raw_pos in bad_idx:
             pos = int(raw_pos)
             month, division = rep.index[pos]
-            mu = float(rep["point"].iloc[pos])
-            size = float(rep["size"].iloc[pos])
-            prob = size / (size + mu)
+            mu = float(rep_mu[pos])
+            size = float(rep_size[pos])
+            prob = float(rep_prob[pos])
             q_lo = int(min(old_q[pos], new_q[pos]))
             q_hi = int(max(old_q[pos], new_q[pos]))
             cdf_prev = float(nbinom.cdf(q_lo - 1, size, prob))
