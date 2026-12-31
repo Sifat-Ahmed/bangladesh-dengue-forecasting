@@ -35,3 +35,13 @@ The [rolling calibration code](../research/path_a_round2_2026_12_29/holdout_2026
 ## Scope of the reproduction check
 
 The [portable runner](../scripts/reproduce_all.py) verifies input hashes, rebuilds the tables from the prepared inputs, and compares the archived predictions with the released scores. Its numerical comparisons allow tolerances. The [holdout hashes](../research/path_a_round2_2026_12_29/holdout/hashes.json) also list the upstream daily files. Rebuilding the monthly holdout inputs from those daily sources is a separate provenance check.
+
+## Follow-up verification for [v1.1.0](https://doi.org/10.5281/zenodo.25823281)
+
+At commit `bfe62d4`, run `uv sync --frozen` followed by `uv run --frozen python scripts/reproduce_all.py --fetch --skip-pdf-bytes` from the repository root. This passed using the prepared inputs. The four manifests list 30 CSV outputs (12, 8, 6 and 4), although the success message still says 25.
+
+Recomputing WIS from the seven quantiles in each [development forecast](../research/path_a_round2_2026_12_29/tables/predictions.csv) and [extension forecast](../research/path_a_round2_2026_12_29/tables/holdout_2026_dist.csv) reproduced the count and log scores across 14,784 and 4,368 rows respectively. The extension starts in November 2025. Filter to January through November 2026 for the one-month comparison above.
+
+The [monthly results](../research/path_a_round2_2026_12_29/tables/r2_calibration_monthly_2026.csv) help explain the change in count WIS. In October 2026, centering lowered the history score by 357.70 admissions and the suitability score by 97.42. Both improved, but the difference between models shifted by 260.28 toward history. Over January through November, the suitability-minus-history difference changed from -33.56 to +14.60 on the count scale. On the log scale it stayed positive (+0.0020 and +0.0135). The underlying point fits for each model were unchanged.
+
+**Daily inputs.** The [standalone converter](../research/path_a_round2_2026_12_29/holdout/prepare_holdout.py) failed on the pinned daily files after their hashes passed. The admissions and weather headers differ from those the script expects. An independent reconstruction using the source headers and the city-inclusive Dhaka series matched all 472 monthly admission counts and both ERA5 panels to the stored precision. [Issue #10](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/issues/10) tracks the converter failure separately.
