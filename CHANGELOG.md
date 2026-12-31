@@ -1,5 +1,12 @@
 # Changelog
 
+## Second-round reproducibility & calibration diagnostics — 2026-12-31
+
+- Fixed `holdout/prepare_holdout.py` to match the pinned Mendeley V1 daily schema (`cum_admitted`, `new_total_24h`, `includes_dhaka_city`, `printed_cum_admitted`, `region`, and Open-Meteo ERA5 headers) with atomic scratch-directory writes and end-to-end schema integration tests in `test_prepare_holdout.py` (closes `#10`). Rebuilt monthly admissions and ERA5 panels reproduce all three committed holdout CSVs byte-for-byte.
+- Added `_assert_nb2_parity()` in `extension.py` and a Chattogram August 2024 boundary regression test in `test_round2.py` to keep continuous point/dispersion/actual checks strict while logging keys, fitted parameters, and neighboring CDF values for verified 1-count discrete NB2 quantile boundary steps (closes `#12`).
+- Extended `diagnostics_r2.py` with 1-month 2026 WIS component decomposition (`r2_wis_components_2026.csv`) and leave-one-month/leave-one-division calibration sensitivity checks (`r2_calibration_sensitivity_2026.csv`).
+- Updated `scripts/reproduce_all.py`, `verify_round2.py`, and `README.md` to report exact dynamic manifest CSV counts (`32 CSVs`), enforce strict non-quantile tolerances in `assert_csv_close()`, and qualify the 2026 weather exceptions accurately.
+
 ## Public reproducibility release & 2026 holdout — 2026-12-30
 
 - Integrated the frozen-model out-of-sample evaluation for November 2025–November 2026 (primary window January–November 2026: 88 division-months, 181,620 admissions; September–November 2026 surge: 145,774 admissions) as Table 8 and Figure 4 in the full journal manuscript (`manuscript.pdf`, 27 pages), while keeping all 2024–2025 tables and the 2-page workshop abstract byte-for-byte unchanged.

@@ -1,7 +1,7 @@
 # Does weather improve forecasts of dengue admissions in Bangladesh? A comparison across three horizons
 
 [![CI](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798536.svg)](https://doi.org/10.5281/zenodo.25798536)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25823281.svg)](https://doi.org/10.5281/zenodo.25823281)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data_&_Figures-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -14,18 +14,18 @@ We evaluate weather-assisted and history-only dengue hospital-admission forecast
 ## Key Artifacts
 
 - **Main figures:**
-  - [Figure 1 — Paired log-RMSE contrasts](research/path_a_round2_2026_12_29/figures/paired.png)
-  - [Figure 2 — 2024–2025 division trajectories](research/path_a_round2_2026_12_29/figures/trajectories.png)
+  - [Figure 1 — 2024–2025 division trajectories](research/path_a_round2_2026_12_29/figures/trajectories.png)
+  - [Figure 2 — Paired log-RMSE contrasts](research/path_a_round2_2026_12_29/figures/paired.png)
   - [Figure 3 — Probabilistic calibration & rank histograms](research/path_a_round2_2026_12_29/figures/calibration.png)
-  - [Figure 4 — Frozen-model 2026 resurgence holdout](research/path_a_round2_2026_12_29/figures/holdout_2026.png)
+  - [Figure 4 — Frozen-model 2026 resurgence evaluation](research/path_a_round2_2026_12_29/figures/holdout_2026.png)
 - **Result tables & manifests:** [Round-2 & 2026 holdout tables](research/path_a_round2_2026_12_29/tables/) · [First-round tables](research/path_a_2026_12_29/tables/)
 - **Documentation & attribution:** [Source terms & licenses](research/path_a_round2_2026_12_29/SOURCES.md) · [Literature comparison](research/path_a_round2_2026_12_29/LITERATURE.md) · [NB2 derivation](research/path_a_round2_2026_12_29/NB_METHOD.md)
 
 ## Summary of Findings
 
-1. **2024–2025 development panel:** Adding a mosquito-trait weather suitability index to a fixed ridge model modestly reduced 1-month macro log RMSE (`−0.0335`, 3-month block range `−0.0977` to `+0.0005`; `13/22` monthly wins), but the gain vanished with a 1-month weather reporting delay and reversed under rolling tuning at 3 months (`+0.100`).
+1. **2024–2025 development panel:** Adding a mosquito-trait weather suitability index, humidity, and wind to fixed ridge modestly reduced 1-month macro log RMSE (`−0.0335`, 3-month block range `−0.0977` to `+0.0005`; `13/22` monthly wins), but added little over humidity and wind alone (`−0.0152`, MAE `289.7` vs. `276.1`), vanished when refitted with 1-month-older weather (`0.7165` vs. `0.6716`), and worsened error at 2 (`+0.0083`) and 3 (`+0.0638`) months.
 2. **Probabilistic calibration & archived forecasts:** Outbreak-contaminated 2023 residuals produced extreme early-2024 ridge upper limits, while tuned per-capita NB2 lowered 3-month WIS yet overpredicted aggregate admissions by `+119.7%`. Rescoring `12,672` archived forecasts across ERA5, MERRA-2, and panel weather confirmed that apparent weather gains depended on model family, weather source, and error metric.
-3. **Frozen-model 2026 resurgence holdout (`181,620` admissions):** Under the 2026 resurgence, fixed `history` outperformed every weather model at all three leads (1-month log RMSE `0.653` vs. `0.673` for live suitability and `0.643` for prior-year weather), rolling tuning collapsed into severe underprediction (`−51.8%` at 2 months, `−65.1%` at 3 months), and centered ridge outperformed tuned NB2 on WIS at every lead once 2023 exited the calibration window (`297.8` vs. `430.7` at 1 month; `480.2` vs. `690.9` at 3 months).
+3. **Retrospective 2026 rolling evaluation under frozen procedures (`181,620` admissions):** In January–November 2026, fixed `history` beat the primary `suitability` weather model on macro log RMSE at all three leads (`0.653` vs. `0.673` at 1 month, `0.834` vs. `0.891` at 2 months, `0.894` vs. `0.927` at 3 months; narrow exceptions were prior-year weather substitution at 1 month `0.643`, auxiliary humidity+wind at 3 months `0.887`, and count MAE for suitability at 3 months `725.3` vs. `752.5`). Rolling penalty tuning deepened 2–3 month surge underprediction (`−51.8%` and `−65.1%`). Most strikingly, on identical 1-month ridge point forecasts, uncentered scaled residuals favored weather on count WIS (`281.5` vs. `315.1`, `−33.6`) whereas median-centering reversed the sign to favor history (`312.4` vs. `297.8`, `+14.6`; difference `+48.2`, 3-month block range `−4.3` to `+109.4`), while log WIS favored history under both rules.
 
 ## Data Access & Citations
 
@@ -47,9 +47,14 @@ Requires **Python 3.13** and **[`uv`](https://docs.astral.sh/uv/)**.
 # 1. Install the exact locked environment from uv.lock
 uv sync --frozen
 
-# 2. Fetch pinned external inputs, verify SHA-256 digests, rebuild all 25 CSVs
+# 2. Fetch pinned external inputs, verify SHA-256 digests, rebuild all 32 CSVs
 #    in scratch space, and run pytest, ruff, and mypy
 uv run python scripts/reproduce_all.py --fetch --skip-pdf-bytes
+
+# 3. Optional: rebuild monthly 2022–2026 admissions and ERA5 panels directly
+#    from the four pinned Mendeley V1 daily CSVs (doi:10.17632/xmkrm5mpjt.1)
+uv run --frozen python research/path_a_round2_2026_12_29/holdout/prepare_holdout.py \
+  --raw-dir /path/to/mendeley_v1_raw --out-dir /tmp/rebuilt_holdout
 ```
 
 When unpublished draft templates are present locally on Windows, omitting `--skip-pdf-bytes` also verifies all rendered figures and PDFs byte-for-byte via `verify_round2.py`.

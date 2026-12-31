@@ -8,10 +8,10 @@ authors:
     orcid: "https://orcid.org/0000-0002-9374-5663"
 repository-code: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
 url: "https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting"
-doi: "10.5281/zenodo.25798536"
+doi: "10.5281/zenodo.25823281"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-30"
+version: "1.1.0"
+date-released: "2026-12-31"
 keywords:
   - dengue
   - bangladesh
