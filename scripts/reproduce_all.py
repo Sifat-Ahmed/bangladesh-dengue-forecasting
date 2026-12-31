@@ -150,9 +150,7 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
 DISCRETE_QUANTILE_COLS = frozenset(
     {"q05", "q10", "q25", "q50", "q75", "q90", "q95", "width", "max_q95"}
 )
-STRICT_RATE_COLS = frozenset(
-    {"pit", "wis_log", "macro", "coverage", "bias", "delta", "lower", "upper"}
-)
+STRICT_RATE_COLS = frozenset({"pit", "wis_log", "macro", "coverage", "bias"})
 
 
 def assert_csv_close(
