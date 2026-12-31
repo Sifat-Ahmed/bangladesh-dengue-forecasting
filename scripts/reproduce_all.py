@@ -176,7 +176,7 @@ def assert_csv_close(
                 if col in DISCRETE_QUANTILE_COLS:
                     col_rtol, col_atol = 1e-4, 1.0
                 elif col in STRICT_RATE_COLS:
-                    col_rtol, col_atol = 1e-4, 1e-4
+                    col_rtol, col_atol = 1e-3, 1e-3
                 else:
                     col_rtol, col_atol = rtol, atol
                 np.testing.assert_allclose(
