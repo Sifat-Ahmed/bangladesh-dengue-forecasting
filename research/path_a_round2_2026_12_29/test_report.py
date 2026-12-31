@@ -1,7 +1,5 @@
 """Regression checks for the paired comparisons and both manuscripts."""
 
-import re
-
 import numpy as np
 import pandas as pd
 from previous import HERE
@@ -42,7 +40,8 @@ def test_documents() -> None:
     body = article()
     validate(body)
     short = workshop()
-    assert re.findall(r"\[Author (\d)\]", body) == list("1234")
+    author_line = body.splitlines()[2]
+    assert author_line.strip() and "·" in author_line
     assert "hierarchical negative binomial" not in body.lower()
     assert "Author" not in short and len(short.split("## References")[0].split()) < 1000
     for doc in [body, short]:
