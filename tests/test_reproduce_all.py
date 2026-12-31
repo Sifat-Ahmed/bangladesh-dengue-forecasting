@@ -51,15 +51,24 @@ def test_parse_args_env_and_draft_detection(tmp_path: Path) -> None:
     public_cmd = pytest_args("python", tmp_path)
     assert "not journal_only_and_workshop and not test_published_outputs" in public_cmd
     assert "research/paper_2026_12_28/test_replay.py" in public_cmd
+    assert "research/path_a_round2_2026_12_29/test_prepare_holdout.py" in public_cmd
 
 
 def test_assert_csv_close(tmp_path: Path) -> None:
     a = tmp_path / "a.csv"
     b = tmp_path / "b.csv"
     c = tmp_path / "c.csv"
-    a.write_text("k,v,flag\nx,1.0000000,True\n", encoding="utf8")
-    b.write_text("k,v,flag\nx,1.0000001,True\n", encoding="utf8")
-    c.write_text("k,v,flag\nx,1.5000000,True\n", encoding="utf8")
+    d = tmp_path / "d.csv"
+    e = tmp_path / "e.csv"
+    a.write_text("k,q50,pit,flag\nx,7293,0.50000,True\n", encoding="utf8")
+    b.write_text("k,q50,pit,flag\nx,7294,0.50001,True\n", encoding="utf8")
+    c.write_text("k,q50,pit,flag\nx,7293,0.51000,True\n", encoding="utf8")
+    d.write_text("k,q50,pit,flag\nx,7296,0.50000,True\n", encoding="utf8")
+    e.write_text("k,q50,pit,flag\nx,7293,0.50000,False\n", encoding="utf8")
     assert_csv_close(a, b)
     with pytest.raises(AssertionError):
         assert_csv_close(a, c)
+    with pytest.raises(AssertionError):
+        assert_csv_close(a, d)
+    with pytest.raises(ValueError, match="Boolean column mismatch"):
+        assert_csv_close(a, e)

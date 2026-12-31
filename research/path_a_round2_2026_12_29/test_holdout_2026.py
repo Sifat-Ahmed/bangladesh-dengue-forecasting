@@ -80,6 +80,37 @@ def test_holdout_tables_choices_and_diagnostics() -> None:
     assert float(str(cal26.at["MEAN_2026", "weather_change_uncentered"])) < -30.0
     assert float(str(cal26.at["MEAN_2026", "weather_change_centered"])) > 10.0
 
+    # Verify WIS component decomposition & leave-one-unit sign stability.
+    comp = pd.read_csv(NEW / "r2_wis_components_2026.csv").set_index("model")
+    for m_key in (
+        "centered_history",
+        "centered_index",
+        "scaled_history",
+        "scaled_index",
+    ):
+        total = (
+            float(str(comp.at[m_key, "median_term"]))
+            + float(str(comp.at[m_key, "width_term"]))
+            + float(str(comp.at[m_key, "overforecast"]))
+            + float(str(comp.at[m_key, "underforecast"]))
+        )
+        np.testing.assert_allclose(
+            total, float(str(comp.at[m_key, "wis"])), rtol=1e-9, atol=1e-9
+        )
+    assert np.isclose(
+        float(str(comp.at["difference", "median_term"])), 22.61, atol=0.02
+    )
+    assert np.isclose(
+        float(str(comp.at["difference", "underforecast"])), 19.96, atol=0.02
+    )
+    assert float(str(comp.at["scaled_delta", "wis_log"])) > 0
+    assert float(str(comp.at["centered_delta", "wis_log"])) > 0
+
+    sens = pd.read_csv(NEW / "r2_calibration_sensitivity_2026.csv")
+    assert len(sens) == 11 + 8
+    assert (sens["uncentered_delta"] < 0).all()
+    assert (sens["centered_delta"] > 0).all()
+
     # Verify full-year 2025 exceeds full-year 2024 (102,861 > 101,214).
     mw = pd.read_csv(NEW / "r2_matched_windows.csv")
     y24 = float(
