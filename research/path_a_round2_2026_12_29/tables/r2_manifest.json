@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "diagnostics_r2.py": "30ecaf766148a94c3d53e9a86bbfb0b1734dc763b98badb4d19c8183ace24845",
+    "holdout_manifest.json": "580d4951c495d134c43a0f69d4ea5236131d8180c2b22655c01817d2f469fb8e"
+  },
+  "outputs": {
+    "r2_calibration_mechanism.csv": "8ae38d9c0faf489d61a1a4cf859b2a34ca2de3f9d68f6c66acf809bedb7fb849",
+    "r2_calibration_monthly_2026.csv": "49e131201c31925780dea3ab5472f34ca776479e00afe4cef47775e43fed071e",
+    "r2_division_2026.csv": "0642efa09c39f97e3ccae4fc5b5f1d0a0a264a728777b274e75b2a8f7f633ac1",
+    "r2_matched_windows.csv": "1061fe560d2855325289afa6abd876d4b97305aab92ded201710a15258935825"
+  }
+}
