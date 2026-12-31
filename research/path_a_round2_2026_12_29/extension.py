@@ -154,8 +154,17 @@ def run(dest: Path) -> None:
         ridge.loc[ridge.model.str.startswith("scaled_")].set_index(keys).sort_index()
     )
     reference = historical.set_index(keys).loc[scaled.index]
-    for col in ("point", "actual", "q10", "q50", "q90", "wis", "wis_log", "pit"):
+    for col in ("point", "actual", "q10", "q50", "q90", "wis", "wis_log"):
         np.testing.assert_allclose(scaled[col], reference[col], rtol=1e-8, atol=1e-8)
+    # Allow a single floating-point tie step (1/65) in cross-platform scaled ranks
+    # while requiring identical 10-bin histogram counts (see issue #8).
+    np.testing.assert_allclose(scaled["pit"], reference["pit"], atol=1.0 / 65.0)
+    for (h_val, mod), grp in scaled.reset_index().groupby(["h", "model"]):
+        ref_grp = reference.reset_index().query("h == @h_val and model == @mod")
+        np.testing.assert_array_equal(
+            np.histogram(grp["pit"], np.linspace(0, 1, 11))[0],
+            np.histogram(ref_grp["pit"], np.linspace(0, 1, 11))[0],
+        )
     data = [ridge]
     choices = []
     for h in [1, 2, 3]:

@@ -16,6 +16,7 @@ from previous import (
 )
 
 GRID = (1, 10, 100)
+TIE_TOL = 1e-12
 
 
 def inputs(d: Panel, name: str, h: int, t: int, scale: str) -> tuple[A, A, A, A]:
@@ -67,8 +68,8 @@ def centered(y: A, p: A, t: int, h: int) -> tuple[A, A, int]:
     samples = np.maximum(0, np.expm1(np.log1p(p[t]) + e))
     samples = np.where(e == 0, p[t], samples)
     quantiles = np.quantile(samples, Q, axis=0, method="inverted_cdf").T
-    below = (samples < y[t]).sum(axis=0)
-    ties = (samples == y[t]).sum(axis=0)
+    below = (samples < y[t] - TIE_TOL).sum(axis=0)
+    ties = (np.abs(samples - y[t]) <= TIE_TOL).sum(axis=0)
     rank = (below + uniform(t, h) * (ties + 1)) / (len(samples) + 1)
     return quantiles, rank, len(samples)
 
