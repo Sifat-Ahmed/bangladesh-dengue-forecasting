@@ -194,6 +194,7 @@ def verify_portable_tables(root: Path = ROOT) -> None:
         if entry not in sys.path:
             sys.path.insert(0, entry)
 
+    from diagnostics_r2 import run as run_r2
     from extension import run as run_round2
     from holdout_2026 import run as run_holdout
     from overlap import check as check_archived
@@ -235,6 +236,15 @@ def verify_portable_tables(root: Path = ROOT) -> None:
     verify_digests(HERE, holdout_manifest["inputs"])
     verify_digests(new, holdout_manifest["outputs"])
 
+    r2_manifest = json.loads((new / "r2_manifest.json").read_text(encoding="utf8"))
+    verify_digests(
+        HERE, {"diagnostics_r2.py": r2_manifest["inputs"]["diagnostics_r2.py"]}
+    )
+    verify_digests(
+        new, {"holdout_manifest.json": r2_manifest["inputs"]["holdout_manifest.json"]}
+    )
+    verify_digests(new, r2_manifest["outputs"])
+
     with TemporaryDirectory() as scratch:
         temp = Path(scratch)
         first_round(temp / "previous")
@@ -251,6 +261,10 @@ def verify_portable_tables(root: Path = ROOT) -> None:
 
         run_holdout(temp / "holdout")
         for key in holdout_manifest["outputs"]:
+            assert_csv_close(new / key, temp / "holdout" / key)
+
+        run_r2(temp / "holdout")
+        for key in r2_manifest["outputs"]:
             assert_csv_close(new / key, temp / "holdout" / key)
 
         if has_drafts:

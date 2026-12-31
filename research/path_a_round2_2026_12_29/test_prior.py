@@ -19,7 +19,7 @@ def test_relevant_comparisons() -> None:
             assert key in body
             assert bib.count(doi + ".") == 1
             n = next(l.split(".")[0] for l in bib.splitlines() if doi in l)
-            assert re.search(rf"{key}[^.\n]{{0,160}}\[{n}\]", body)
+            assert re.search(rf"{key}(?: et al\.)?[^.\n]{{0,160}}\[{n}\]", body)
         assert "2604.18642" not in doc
         assert "preprint" in body.lower()
     text = article().split("## Discussion")[1].split("## References")[0]

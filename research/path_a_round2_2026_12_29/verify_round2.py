@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from diagnostics_r2 import run as run_r2
 from extension import run
 from holdout_2026 import run as run_holdout
 from overlap import check as check_archived
@@ -61,6 +62,12 @@ def verify() -> None:
     holdout_manifest = json.loads((new / "holdout_manifest.json").read_text())
     digests(HERE, holdout_manifest["inputs"])
     digests(new, holdout_manifest["outputs"])
+    r2_manifest = json.loads((new / "r2_manifest.json").read_text())
+    digests(HERE, {"diagnostics_r2.py": r2_manifest["inputs"]["diagnostics_r2.py"]})
+    digests(
+        new, {"holdout_manifest.json": r2_manifest["inputs"]["holdout_manifest.json"]}
+    )
+    digests(new, r2_manifest["outputs"])
     with TemporaryDirectory() as scratch:
         temp = Path(scratch)
         first_round(temp / "previous")
@@ -71,6 +78,9 @@ def verify() -> None:
             compare(new / key, temp / "tables" / key)
         run_holdout(temp / "holdout")
         for key in [*holdout_manifest["outputs"], "holdout_manifest.json"]:
+            compare(new / key, temp / "holdout" / key)
+        run_r2(temp / "holdout")
+        for key in [*r2_manifest["outputs"], "r2_manifest.json"]:
             compare(new / key, temp / "holdout" / key)
         draw(temp / "figures")
         for fig in ["paired", "trajectories", "calibration", "holdout_2026"]:

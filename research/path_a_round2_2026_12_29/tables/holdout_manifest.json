@@ -1,12 +1,13 @@
 {
   "inputs": {
     "holdout/hashes.json": "958447d39e6bc223b37b0138c1de1e8a3e512f17d2f9410ba52e6bd55fad6bf6",
-    "holdout_2026.py": "ae3b31e259b3d7b29be0db79d9972b35dc018293ab0378b1bba38a1cc617dcfe"
+    "holdout_2026.py": "1af39c42992dd0e6475aae64a2cb419e993ae18631138146dcda3872270ea401"
   },
   "outputs": {
-    "holdout_2026_dist.csv": "cca51ccd0b74688f14c294b9ead4f64bdd93e74aea5ee2a2178da7787677becf",
+    "holdout_2026_choices.csv": "06103839f128214024841d6c2d49e7744c85d31e4c37078fdd9133feafb7c8ea",
+    "holdout_2026_dist.csv": "8c325d8796d8cfa213c968412f1617ad63d721a092d0ea80d8a335be79257c51",
     "holdout_2026_dist_summary.csv": "c8344ea0f217f22b9021eee354e340f3c0d60464051833f9b421357712c45438",
-    "holdout_2026_paired.csv": "1cf75ccd34cbf125a2820bbcfef1097355ba436644f8521bd87c2a09e67fcd35",
+    "holdout_2026_paired.csv": "5b93ea7c3d849f2b9241b2ca5207e05185091b3c16ee27c702f9ff8c3bca12a2",
     "holdout_2026_points.csv": "90f7826f983319ff46b78009dd53979fb0618964dfcfc0256190763a0720fbb9",
     "holdout_2026_summary.csv": "021135f48f9c0d1b7248ecd94362e9962ddf96b2662284d1999339f8657ca6e5"
   }

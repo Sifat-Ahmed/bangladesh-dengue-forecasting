@@ -106,3 +106,19 @@ def test_inner_grid() -> None:
     assert n == 12 and a == 100
     loss[23, 2, :] = 1000
     assert select(loss, 24, 1)[0] == 10
+
+
+def test_rank_tie_tolerance() -> None:
+    from comparison2 import TIE_TOL
+
+    y_obs = 1.0
+    base = np.concatenate([np.zeros(35), np.array([1.0]), np.full(28, 2.0)])
+    perturbed = base.copy()
+    perturbed[35] = np.nextafter(1.0, 2.0)
+
+    def _rank(samples: np.ndarray) -> float:
+        below = float((samples < y_obs - TIE_TOL).sum())
+        ties = float((np.abs(samples - y_obs) <= TIE_TOL).sum())
+        return (below + 0.5 * (ties + 1.0)) / (len(samples) + 1.0)
+
+    assert _rank(base) == _rank(perturbed)
