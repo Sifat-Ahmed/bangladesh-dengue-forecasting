@@ -47,7 +47,7 @@ Requires **Python 3.13** and **[`uv`](https://docs.astral.sh/uv/)**.
 # 1. Install the exact locked environment from uv.lock
 uv sync --frozen
 
-# 2. Fetch pinned external inputs, verify SHA-256 digests, rebuild all 32 CSVs
+# 2. Fetch pinned external inputs, verify SHA-256 digests, rebuild all 35 CSVs
 #    in scratch space, and run pytest, ruff, and mypy
 uv run python scripts/reproduce_all.py --fetch --skip-pdf-bytes
 

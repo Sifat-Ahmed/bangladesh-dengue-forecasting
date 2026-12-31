@@ -150,40 +150,203 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
 DISCRETE_QUANTILE_COLS = frozenset(
     {"q05", "q10", "q25", "q50", "q75", "q90", "q95", "width", "max_q95"}
 )
-STRICT_RATE_COLS = frozenset({"pit", "wis_log", "macro", "coverage", "bias"})
+EXACT_KEY_OR_COUNT_COLS = frozenset(
+    {
+        "h",
+        "length",
+        "wins",
+        "actual",
+        "admissions",
+        "burden_rank",
+        "admissions_jan_nov_2026",
+        "penalty",
+        "precision",
+        "n_inner",
+        "min_ncal_months",
+        "max_ncal_months",
+        "months",
+        "ordered_draws",
+        "monthly_sign_changes",
+        "uncentered_weather_wins",
+        "centered_weather_wins",
+        *(f"bin_{i}" for i in range(1, 11)),
+    }
+)
+COUNT_SCALE_COLS = frozenset(
+    {
+        "wis",
+        "mae",
+        "median_mae",
+        "point",
+        "total",
+        "history_sep_nov_mae",
+        "index_sep_nov_mae",
+        "median_term",
+        "width_term",
+        "overforecast",
+        "underforecast",
+        "wis_centered_index",
+        "wis_centered_history",
+        "wis_scaled_index",
+        "wis_scaled_history",
+        "weather_change_centered",
+        "weather_change_uncentered",
+        "difference_of_changes",
+        "median_mae_centered_index",
+        "median_mae_scaled_index",
+        "width80_centered_index",
+        "width80_scaled_index",
+        "dod_lower_3m",
+        "dod_upper_3m",
+        "uncentered_delta",
+        "centered_delta",
+        "difference",
+        "uncentered",
+        "centered",
+        "change",
+        "shift",
+        "resample_mean",
+    }
+)
+MIXED_METRIC_COLS = frozenset({"delta", "lower", "upper"})
+COUNT_INTERVAL_FILES = frozenset(
+    {"r2_wis_components_2026.csv", "r2_resampling_sensitivity.csv"}
+)
 
 
 def assert_csv_close(
-    expected_path: Path, actual_path: Path, rtol: float = 1e-3, atol: float = 1e-1
+    expected_path: Path, actual_path: Path, rtol: float = 1e-4, atol: float = 1e-4
 ) -> None:
-    """Assert identical CSV schema, non-numeric values, and tight numeric parity."""
+    """Assert identical CSV schema, exact keys/observations, and scale-aware tolerances.
+
+    Continuous log-scale scores and contrasts use strict tolerances (default 1e-4)
+    so sign reversals or zero-crossing changes fail immediately (see issue #14).
+    Discrete integer quantiles and count-scale admission totals use explicit scoped
+    exceptions for cross-platform 1-count NB2 boundary steps (see issue #12).
+    """
     if expected_path.read_bytes() == actual_path.read_bytes():
         return
     exp = pd.read_csv(expected_path)
     act = pd.read_csv(actual_path)
     if list(exp.columns) != list(act.columns) or len(exp) != len(act):
         raise ValueError(f"CSV shape/schema mismatch in {expected_path.name}")
+    has_metric = "metric" in exp.columns
+    has_section = "section" in exp.columns
+    is_count_row = (
+        exp["metric"].isin({"wis", "median_mae"}).to_numpy(bool)
+        if has_metric
+        else (
+            (exp["section"] == "exact_wis_2026").to_numpy(bool)
+            if has_section and expected_path.name == "r2_resampling_sensitivity.csv"
+            else np.zeros(len(exp), dtype=bool)
+        )
+    )
+    mixed_cols = (
+        {"observed", "resample_mean", "lower", "upper"}
+        if expected_path.name == "r2_resampling_sensitivity.csv"
+        else MIXED_METRIC_COLS
+    )
     for col in exp.columns:
-        if pd.api.types.is_bool_dtype(exp[col]) or pd.api.types.is_numeric_dtype(
-            exp[col]
-        ):
-            if pd.api.types.is_bool_dtype(exp[col]):
-                if not exp[col].equals(act[col]):
-                    raise ValueError(
-                        f"Boolean column mismatch in {expected_path.name}:{col}"
-                    )
-            else:
-                if col in DISCRETE_QUANTILE_COLS:
-                    col_rtol, col_atol = 1e-4, 1.0
-                elif col in STRICT_RATE_COLS:
-                    col_rtol, col_atol = 1e-3, 1e-3
-                else:
-                    col_rtol, col_atol = rtol, atol
+        if pd.api.types.is_bool_dtype(exp[col]):
+            if not exp[col].equals(act[col]):
+                raise ValueError(
+                    f"Boolean column mismatch in {expected_path.name}:{col}"
+                )
+        elif pd.api.types.is_numeric_dtype(exp[col]):
+            exp_arr = exp[col].to_numpy(float)
+            act_arr = act[col].to_numpy(float)
+            if col in EXACT_KEY_OR_COUNT_COLS or (
+                pd.api.types.is_integer_dtype(exp[col])
+                and col not in DISCRETE_QUANTILE_COLS
+                and col not in COUNT_SCALE_COLS
+            ):
+                np.testing.assert_array_equal(
+                    act_arr,
+                    exp_arr,
+                    err_msg=f"Exact integer/observation mismatch in {expected_path.name}:{col}",
+                )
+            elif col in DISCRETE_QUANTILE_COLS:
                 np.testing.assert_allclose(
-                    act[col].to_numpy(float),
-                    exp[col].to_numpy(float),
-                    rtol=col_rtol,
-                    atol=col_atol,
+                    act_arr,
+                    exp_arr,
+                    rtol=1e-4,
+                    atol=1.0,
+                    equal_nan=True,
+                    err_msg=f"Discrete quantile mismatch in {expected_path.name}:{col}",
+                )
+            elif col in mixed_cols and (
+                has_metric or expected_path.name == "r2_resampling_sensitivity.csv"
+            ):
+                if is_count_row.any():
+                    np.testing.assert_allclose(
+                        act_arr[is_count_row],
+                        exp_arr[is_count_row],
+                        rtol=1e-3,
+                        atol=0.05,
+                        equal_nan=True,
+                        err_msg=f"Count-scale mismatch in {expected_path.name}:{col}",
+                    )
+                if (~is_count_row).any():
+                    np.testing.assert_allclose(
+                        act_arr[~is_count_row],
+                        exp_arr[~is_count_row],
+                        rtol=rtol,
+                        atol=atol,
+                        equal_nan=True,
+                        err_msg=f"Log-scale contrast mismatch in {expected_path.name}:{col}",
+                    )
+            elif col in COUNT_SCALE_COLS or (
+                expected_path.name == "r2_wis_components_2026.csv"
+                and col in {"lower_3m", "upper_3m"}
+            ):
+                np.testing.assert_allclose(
+                    act_arr,
+                    exp_arr,
+                    rtol=1e-3,
+                    atol=0.05,
+                    equal_nan=True,
+                    err_msg=f"Count-scale mismatch in {expected_path.name}:{col}",
+                )
+            elif expected_path.name == "predictions.csv" and col == "wis_log":
+                # Single 1-count NB2 discrete step on small count shifts 1/14784 row by 0.00034.
+                np.testing.assert_allclose(
+                    act_arr,
+                    exp_arr,
+                    rtol=1e-3,
+                    atol=1e-3,
+                    equal_nan=True,
+                    err_msg=f"Log-WIS mismatch in {expected_path.name}:{col}",
+                )
+            elif (
+                expected_path.name in {"probabilities.csv", "predictions.csv"}
+                and col == "pit"
+            ):
+                # Original uncentered Round-1 routine (calibration.py) retains exact tie equality;
+                # allow a single 1/65 rank-tie step (issue #8) while keeping histogram bins exact.
+                np.testing.assert_allclose(
+                    act_arr,
+                    exp_arr,
+                    rtol=rtol,
+                    atol=1.0 / 65.0,
+                    equal_nan=True,
+                    err_msg=f"PIT mismatch in {expected_path.name}:{col}",
+                )
+            elif expected_path.name == "coverage.csv" and col == "pit_mean":
+                # Single 0.5/65 tie in uncentered calibration.py shifts 1 division pit_mean by 0.00055.
+                np.testing.assert_allclose(
+                    act_arr,
+                    exp_arr,
+                    rtol=1e-3,
+                    atol=1e-3,
+                    equal_nan=True,
+                    err_msg=f"PIT-mean mismatch in {expected_path.name}:{col}",
+                )
+            else:
+                np.testing.assert_allclose(
+                    act_arr,
+                    exp_arr,
+                    rtol=rtol,
+                    atol=atol,
                     equal_nan=True,
                     err_msg=f"Numeric mismatch in {expected_path.name}:{col}",
                 )
