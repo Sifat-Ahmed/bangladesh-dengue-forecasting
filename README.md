@@ -7,7 +7,7 @@
 
 Code, data-verification pipelines, result tables, and figures accompanying the study **"Does weather improve forecasts of dengue admissions in Bangladesh? A comparison across three horizons."**
 
-We evaluate weather-assisted and history-only dengue hospital-admission forecasts across Bangladesh's eight administrative divisions at 1-, 2-, and 3-month horizons across the **2024–2025 development panel** (`171,076` admissions; `176` division-months per lead) and a **frozen-model 2026 out-of-sample resurgence evaluation** (`181,620` admissions across January–November 2026, including `145,774` during September–November 2026).
+We evaluate weather-assisted and history-only dengue hospital-admission forecasts across Bangladesh's eight administrative divisions at 1-, 2-, and 3-month horizons across the **2024–2025 development panel** (`171,076` admissions; `176` division-months per lead) and a **retrospective 2026 rolling evaluation under frozen procedures** (`181,620` admissions across January–November 2026, including `145,774` during September–November 2026).
 
 *(Note: The unpublished draft manuscript is intentionally excluded from this repository prior to preprint/journal release. All source code, tables, manifests, and figures needed to reproduce every quantitative result are included below.)*
 
@@ -25,7 +25,7 @@ We evaluate weather-assisted and history-only dengue hospital-admission forecast
 
 1. **2024–2025 development panel:** Adding a mosquito-trait weather suitability index, humidity, and wind to fixed ridge modestly reduced 1-month macro log RMSE (`−0.0335`, 3-month block range `−0.0977` to `+0.0005`; `13/22` monthly wins), but added little over humidity and wind alone (`−0.0152`, MAE `289.7` vs. `276.1`), vanished when refitted with 1-month-older weather (`0.7165` vs. `0.6716`), and worsened error at 2 (`+0.0083`) and 3 (`+0.0638`) months.
 2. **Probabilistic calibration & archived forecasts:** Outbreak-contaminated 2023 residuals produced extreme early-2024 ridge upper limits, while tuned per-capita NB2 lowered 3-month WIS yet overpredicted aggregate admissions by `+119.7%`. Rescoring `12,672` archived forecasts across ERA5, MERRA-2, and panel weather confirmed that apparent weather gains depended on model family, weather source, and error metric.
-3. **Retrospective 2026 rolling evaluation under frozen procedures (`181,620` admissions):** In January–November 2026, fixed `history` beat the primary `suitability` weather model on macro log RMSE at all three leads (`0.653` vs. `0.673` at 1 month, `0.834` vs. `0.891` at 2 months, `0.894` vs. `0.927` at 3 months; narrow exceptions were prior-year weather substitution at 1 month `0.643`, auxiliary humidity+wind at 3 months `0.887`, and count MAE for suitability at 3 months `725.3` vs. `752.5`). Rolling penalty tuning deepened 2–3 month surge underprediction (`−51.8%` and `−65.1%`). Most strikingly, on identical 1-month ridge point forecasts, uncentered scaled residuals favored weather on count WIS (`281.5` vs. `315.1`, `−33.6`) whereas median-centering reversed the sign to favor history (`312.4` vs. `297.8`, `+14.6`; difference `+48.2`, 3-month block range `−4.3` to `+109.4`), while log WIS favored history under both rules.
+3. **Retrospective 2026 rolling evaluation under frozen procedures (`181,620` admissions):** In January–November 2026, fixed `history` beat the primary `suitability` weather model on macro log RMSE at all three leads (`0.653` vs. `0.673` at 1 month, `0.834` vs. `0.891` at 2 months, `0.894` vs. `0.927` at 3 months; narrow exceptions were prior-year weather substitution at 1 month `0.643`, auxiliary humidity+wind at 3 months `0.887`, and count MAE for suitability at 3 months `725.3` vs. `752.5`). Rolling penalty tuning worsened 2- and 3-month surge underprediction (`−25.0%` to `−50.5%` at 2 months and `−35.2%` to `−67.4%` at 3 months during September–November; `−51.8%` and `−65.1%` across January–November). Most notably, from the same fitted 1-month ridge regressions, uncentered scaled residuals shifted predictive medians upward and favored weather on count WIS (`281.5` vs. `315.1`, `−33.6`; median MAE `396.5` vs. `457.6`) whereas median-centering removed that location adjustment and favored history (`312.4` vs. `297.8`, `+14.6`; median MAE `551.2` vs. `454.0`; WIS shift `+48.2`, exact 3-month block range `−4.2` to `+112.4`), while log WIS favored history under both rules.
 
 ## Data Access & Citations
 
@@ -86,7 +86,7 @@ research/
 
 ## License & Citation
 
-- **Archival Code & Results DOI (v1.0.0):** [`10.5281/zenodo.25798536`](https://doi.org/10.5281/zenodo.25798536)
+- **Archival Code & Results (Zenodo):** Latest release archived on Zenodo via GitHub releases (prior v1.1.0 DOI: [`10.5281/zenodo.25823281`](https://doi.org/10.5281/zenodo.25823281); v1.0.0 DOI: [`10.5281/zenodo.25798536`](https://doi.org/10.5281/zenodo.25798536))
 - **Code:** [MIT License](LICENSE)
 - **Figures and derived summary tables:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Citation metadata:** See [CITATION.cff](CITATION.cff)
