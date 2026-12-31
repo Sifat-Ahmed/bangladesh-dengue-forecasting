@@ -2,6 +2,14 @@
 
 This note describes how to check the scores in the [released analysis](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/tree/v1.0.0). It covers the eight divisions on common target months at each of the three leads.
 
+## Verification at commit 9432824
+
+On 31 December 2026, the Windows run of `python scripts/reproduce_all.py --skip-pdf-bytes` completed with 103 tests passed and one artifact test deselected, all 35 generated CSVs passing the configured parity checks, 12,672 archived predictions matched, and 144 archived score rows reproduced. Ruff, formatting checks (40 files), and mypy (31 source files) also passed. This does not assert byte-identical regenerated tables on every platform; PDF byte verification was skipped.
+
+Separately, `holdout/prepare_holdout.py` rebuilt the monthly inputs from the hash-verified upstream daily files in a scratch directory. The 472 division-month admission values reconciled to 59 national totals with zero discrepancy. All three generated monthly CSVs matched the stored files byte for byte. Repeated perturbation checks rejected the material contrast sign reversal and zero-crossing change from issue #14, and the NB2 median change inconsistent with its own fitted distribution from issue #12. These checks address software reproducibility, not prospective forecast validity. Follow-up tracked in [issue #6](https://github.com/Sifat-Ahmed/bangladesh-dengue-forecasting/issues/6).
+
+The notes below describe earlier snapshots and their findings at the time of review; the converter failure recorded under v1.1.0 is resolved in the commit checked above.
+
 ## Point forecasts
 
 Use [development points](../research/path_a_2026_12_29/tables/points.csv) for January 2024 through October 2025. Filter the [extension points](../research/path_a_round2_2026_12_29/tables/holdout_2026_points.csv) to January through November 2026. Match models on lead, target month and division and check that the observed counts agree. Each model and lead has 176 observations in the first period and 88 in the second.
