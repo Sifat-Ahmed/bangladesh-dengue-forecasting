@@ -122,3 +122,64 @@ def test_rank_tie_tolerance() -> None:
         return (below + 0.5 * (ties + 1.0)) / (len(samples) + 1.0)
 
     assert _rank(base) == _rank(perturbed)
+
+
+def test_nb2_discrete_quantile_boundary(capsys: pytest.CaptureFixture[str]) -> None:
+    """Reproduce the Chattogram Aug 2024 lead-2 raw1_index median boundary (issue #12)."""
+    from extension import _assert_nb2_parity
+    from scipy.stats import nbinom
+
+    mu_ref = 9709.6634323
+    size_ref = 1.25887816957
+    p_ref = size_ref / (size_ref + mu_ref)
+    assert nbinom.cdf(7292, size_ref, p_ref) == pytest.approx(0.49994770, abs=1e-7)
+    assert nbinom.cdf(7293, size_ref, p_ref) == pytest.approx(0.50000257, abs=1e-7)
+    assert int(nbinom.ppf(0.5, size_ref, p_ref)) == 7293
+
+    # A tiny 1e-5 relative shift in mu crosses the 0.50 threshold by 1 integer count.
+    mu_shift = mu_ref * (1.0 + 1e-5)
+    p_shift = size_ref / (size_ref + mu_shift)
+    assert int(nbinom.ppf(0.5, size_ref, p_shift)) == 7294
+
+    legacy = pd.DataFrame(
+        [
+            {
+                "month": "2024-08",
+                "division": "Chattogram",
+                "model": "nb_index",
+                "h": 2,
+                "actual": 1734.0,
+                "point": mu_ref,
+                "size": size_ref,
+                "q10": float(nbinom.ppf(0.10, size_ref, p_ref)),
+                "q50": 7293.0,
+                "q90": float(nbinom.ppf(0.90, size_ref, p_ref)),
+            }
+        ]
+    )
+    rebuilt_boundary = legacy.assign(model="raw1_index", point=mu_shift, q50=7294.0)
+    _assert_nb2_parity(rebuilt_boundary, legacy)
+    captured = capsys.readouterr().out
+    assert "Chattogram" in captured and "CDF(7293)" in captured
+
+    # A 2-count jump or a non-boundary 1-count jump (far from the CDF threshold) must fail strictly.
+    with pytest.raises(
+        AssertionError, match="Unexpected NB2 discrete quantile mismatch"
+    ):
+        _assert_nb2_parity(legacy.assign(model="raw1_index", q50=7295.0), legacy)
+    small_p = 1.5 / (1.5 + 2.0)
+    small_q50 = float(nbinom.ppf(0.50, 1.5, small_p))
+    small_legacy = legacy.assign(
+        point=2.0,
+        size=1.5,
+        q10=float(nbinom.ppf(0.10, 1.5, small_p)),
+        q50=small_q50,
+        q90=float(nbinom.ppf(0.90, 1.5, small_p)),
+    )
+    with pytest.raises(
+        AssertionError, match="Unexpected NB2 discrete quantile mismatch"
+    ):
+        _assert_nb2_parity(
+            small_legacy.assign(model="raw1_index", q50=small_q50 + 1.0),
+            small_legacy,
+        )

@@ -144,6 +144,70 @@ def comparisons(rows: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(contrasts)
 
 
+NB2_QUANTILE_LEVELS: tuple[tuple[str, float], ...] = (
+    ("q10", 0.10),
+    ("q50", 0.50),
+    ("q90", 0.90),
+)
+
+
+def _assert_nb2_parity(
+    reproduced: pd.DataFrame, old: pd.DataFrame, boundary_tol: float = 1e-3
+) -> None:
+    """Verify legacy vs rebuilt NB2 parity, permitting only verified 1-count CDF boundary jumps.
+
+    Keeps continuous point estimates, dispersion, and actuals strict while logging
+    keys, parameters, and neighboring CDF values for any discrete integer quantile
+    mismatch (see issue #12).
+    """
+    keys = ["month", "division"]
+    rep = reproduced.set_index(keys).sort_index()
+    ref = old.set_index(keys).loc[rep.index]
+
+    np.testing.assert_array_equal(
+        rep["actual"].to_numpy(float), ref["actual"].to_numpy(float)
+    )
+    np.testing.assert_allclose(
+        rep["point"].to_numpy(float), ref["point"].to_numpy(float), rtol=1e-4, atol=1e-4
+    )
+    if "size" in ref.columns and "size" in rep.columns:
+        np.testing.assert_allclose(
+            rep["size"].to_numpy(float),
+            ref["size"].to_numpy(float),
+            rtol=1e-4,
+            atol=1e-4,
+        )
+
+    for col, level in NB2_QUANTILE_LEVELS:
+        new_q = rep[col].to_numpy(float)
+        old_q = ref[col].to_numpy(float)
+        diff = np.abs(new_q - old_q)
+        bad_idx = np.flatnonzero(diff > 0)
+        for raw_pos in bad_idx:
+            pos = int(raw_pos)
+            month, division = rep.index[pos]
+            mu = float(rep["point"].iloc[pos])
+            size = float(rep["size"].iloc[pos])
+            prob = size / (size + mu)
+            q_lo = int(min(old_q[pos], new_q[pos]))
+            q_hi = int(max(old_q[pos], new_q[pos]))
+            cdf_prev = float(nbinom.cdf(q_lo - 1, size, prob))
+            cdf_lo = float(nbinom.cdf(q_lo, size, prob))
+            cdf_hi = float(nbinom.cdf(q_hi, size, prob))
+            msg = (
+                f"NB2 discrete quantile boundary diagnostic ({rep['model'].iloc[pos]}, "
+                f"h={int(rep['h'].iloc[pos])}, {month}, {division}, {col}@{level}): "
+                f"rebuilt={int(new_q[pos])} vs legacy={int(old_q[pos])}; "
+                f"mu={mu:.7f}, size={size:.11f}; "
+                f"CDF({q_lo - 1})={cdf_prev:.8f}, CDF({q_lo})={cdf_lo:.8f}, CDF({q_hi})={cdf_hi:.8f}"
+            )
+            print(msg, flush=True)
+            if int(diff[pos]) != 1 or abs(cdf_lo - level) > boundary_tol:
+                raise AssertionError(
+                    f"Unexpected NB2 discrete quantile mismatch: {msg}"
+                )
+
+
 def run(dest: Path) -> None:
     check_previous()
     d = load()
@@ -175,10 +239,7 @@ def run(dest: Path) -> None:
                 local_dict={"h": h, "original": "nb_" + name},
             )
             reproduced = new.loc[new.model == "raw1_" + name]
-            for col in ("point", "q10", "q50", "q90", "actual"):
-                np.testing.assert_allclose(
-                    reproduced[col], old[col], rtol=1e-4, atol=1e-4
-                )
+            _assert_nb2_parity(reproduced, old)
             choices.append(grid)
             data.append(new)
     rows = pd.concat(data, ignore_index=True)
