@@ -1,5 +1,11 @@
 # Changelog
 
+## Third-round verification hardening & sensitivity diagnostics — 2026-12-31
+
+- Tightened `assert_csv_close()` in `scripts/reproduce_all.py` to enforce exact equality on key/count/observation columns and `1e-4` tolerances on continuous scores and log-scale contrasts, while scoping looser tolerances strictly to count-scale admission rows and discrete integer quantiles (closes `#14`).
+- Tightened `_assert_nb2_parity()` in `extension.py` so every rebuilt discrete NB2 quantile must match `nbinom.ppf` of its own fitted `(mu, size)` and verified 1-count boundary steps require `abs(CDF - level) <= 1e-4`.
+- Extended `diagnostics_r2.py` with `r2_centering_all_leads.csv` (all 6 period × lead cells + 2026 sub-windows), `r2_residual_windows_2026.csv` (10 residual window lengths, 6–24 months), and `r2_resampling_sensitivity.csv` (circular vs. non-wrapping block shifts, exact 6,561/14,641-draw WIS enumeration, and live-vs-prior-year weather contrasts), bringing total verified outputs to 35 CSVs.
+
 ## Second-round reproducibility & calibration diagnostics — 2026-12-31
 
 - Fixed `holdout/prepare_holdout.py` to match the pinned Mendeley V1 daily schema (`cum_admitted`, `new_total_24h`, `includes_dhaka_city`, `printed_cum_admitted`, `region`, and Open-Meteo ERA5 headers) with atomic scratch-directory writes and end-to-end schema integration tests in `test_prepare_holdout.py` (closes `#10`). Rebuilt monthly admissions and ERA5 panels reproduce all three committed holdout CSVs byte-for-byte.
