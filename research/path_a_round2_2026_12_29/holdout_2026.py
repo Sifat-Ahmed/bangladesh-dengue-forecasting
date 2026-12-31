@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from comparison2 import GRID
+from comparison2 import GRID, TIE_TOL
 from nb_modes import Mode
 from nb_modes import fit as nb_fit
 from nb_modes import laplace as nb_laplace
@@ -147,19 +147,35 @@ def _missing_weather(d: Panel, h: int) -> A:
     return point
 
 
-def _tuned(d: Panel, model: str, h: int) -> A:
+def _tuned(d: Panel, model: str, h: int) -> tuple[A, list[dict[str, object]]]:
     lags = ["main"] if model == "history" else ["main", "prior", "shift"]
-    options = [_fixed(d, model, h, lg, a) for lg in lags for a in (1.0, 10.0, 100.0)]
+    specs = [(lg, a) for lg in lags for a in (1.0, 10.0, 100.0)]
+    options = [_fixed(d, model, h, lg, a) for lg, a in specs]
     point = np.full_like(d.y, np.nan)
+    choices: list[dict[str, object]] = []
     for t in range(24, len(d.y)):
         inner = slice(max(5 + h + 5 + h, t - h - 11), t - h + 1)
 
-        def loss(p: A, inner: slice = inner) -> float:
+        def loss(idx: int, inner: slice = inner) -> float:
+            p = options[idx]
             err = np.log1p(d.y[inner]) - np.log1p(p[inner])
             return float(np.mean(np.sqrt(np.mean(err * err, axis=0))))
 
-        point[t] = min(options, key=loss)[t]
-    return point
+        best_idx = min(range(len(options)), key=loss)
+        point[t] = options[best_idx][t]
+        if t >= EVAL_START:
+            lg, a = specs[best_idx]
+            choices.append(
+                {
+                    "model": f"cv_{model}",
+                    "h": h,
+                    "month": MONTHS_EXT[t],
+                    "origin": MONTHS_EXT[t - h],
+                    "penalty": int(a),
+                    "lag": lg,
+                }
+            )
+    return point, choices
 
 
 def _residual_dist(y: A, p: A, t: int, h: int, center: bool) -> tuple[A, A]:
@@ -179,13 +195,15 @@ def _residual_dist(y: A, p: A, t: int, h: int, center: bool) -> tuple[A, A]:
         samples = np.where(e_adj == 0, p[t], samples)
     q = np.quantile(samples, Q, axis=0, method="inverted_cdf").T
     u = np.random.default_rng(29122026 + 100 * h + t).random(8)
-    below = (samples < y[t]).sum(axis=0)
-    ties = (samples == y[t]).sum(axis=0)
+    below = (samples < y[t] - TIE_TOL).sum(axis=0)
+    ties = (np.abs(samples - y[t]) <= TIE_TOL).sum(axis=0)
     rank = (below + u * (ties + 1)) / (len(samples) + 1)
     return q, rank
 
 
-def _nb2_holdout(d: Panel, h: int, name: str) -> list[dict[str, object]]:
+def _nb2_holdout(
+    d: Panel, h: int, name: str
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     pop_final = (
         pd.read_csv(ROOT / "research/path_a_2026_12_29/inputs/population.csv")
         .set_index("division")
@@ -199,6 +217,7 @@ def _nb2_holdout(d: Panel, h: int, name: str) -> list[dict[str, object]]:
         .to_numpy(float)
     )
     rows: list[dict[str, object]] = []
+    choices: list[dict[str, object]] = []
     for scale in ("raw", "rate"):
         loss = np.full((N_MONTHS, len(GRID), 8), np.nan)
         begin = 10 + 2 * h
@@ -226,6 +245,16 @@ def _nb2_holdout(d: Panel, h: int, name: str) -> list[dict[str, object]]:
             part = loss[inner_begin : t - h + 1]
             scores = np.sqrt(part.mean(axis=0)).mean(axis=1)
             best_prec = GRID[int(np.argmin(scores))]
+            choices.append(
+                {
+                    "model": f"nb_{scale}_cv_{name}",
+                    "h": h,
+                    "month": MONTHS_EXT[t],
+                    "origin": MONTHS_EXT[origin],
+                    "penalty": int(best_prec),
+                    "lag": "main",
+                }
+            )
             specs: list[tuple[str, int, bool]] = [
                 (f"nb_{scale}1_{name}", 1, False),
                 (f"nb_{scale}_cv_{name}", best_prec, False),
@@ -256,8 +285,11 @@ def _nb2_holdout(d: Panel, h: int, name: str) -> list[dict[str, object]]:
                             "division": div,
                             "actual": float(actual[i]),
                             "point": float(point[i]),
+                            "q05": float(q[i, 0]),
                             "q10": float(q[i, 1]),
+                            "q25": float(q[i, 2]),
                             "q50": float(q[i, 3]),
+                            "q75": float(q[i, 4]),
                             "q90": float(q[i, 5]),
                             "q95": float(q[i, 6]),
                             "wis": float(w_cnt[i]),
@@ -268,7 +300,7 @@ def _nb2_holdout(d: Panel, h: int, name: str) -> list[dict[str, object]]:
                             "precision": int(prec),
                         }
                     )
-    return rows
+    return rows, choices
 
 
 def _blocks_11(length: int) -> NDArray[np.int64]:
@@ -285,6 +317,7 @@ def _paired_2026(pts: pd.DataFrame, dst: pd.DataFrame) -> pd.DataFrame:
     for h in (1, 2, 3):
         for m, b in [
             ("index", "history"),
+            ("index", "aux"),
             ("weather", "history"),
             ("cv_index", "cv_history"),
             ("imputed", "index"),
@@ -332,8 +365,10 @@ def _paired_2026(pts: pd.DataFrame, dst: pd.DataFrame) -> pd.DataFrame:
                 )
         for m, b in [
             ("centered_index", "centered_history"),
+            ("scaled_index", "scaled_history"),
             ("centered_history", "nb_rate_cv_history"),
             ("nb_rate_cv_index", "nb_rate_cv_history"),
+            ("nb_rate1_index", "nb_rate1_history"),
         ]:
             for col in ("wis", "wis_log"):
                 a = (
@@ -443,8 +478,14 @@ def run(dest: Path) -> None:
 
     point_rows: list[dict[str, object]] = []
     dist_rows: list[dict[str, object]] = []
+    choice_rows: list[dict[str, object]] = []
 
     for h in (1, 2, 3):
+        cv_hist, ch_hist = _tuned(p_power, "history", h)
+        cv_idx, ch_idx = _tuned(p_power, "index", h)
+        cv_wx, ch_wx = _tuned(p_power, "weather", h)
+        cv_th, ch_th = _tuned(p_power, "thermal", h)
+        choice_rows.extend([*ch_hist, *ch_idx, *ch_wx, *ch_th])
         preds: dict[str, A] = {
             "last": np.vstack([np.full((h, 8), np.nan), y[:-h]]),
             "annual": np.vstack([np.full((12, 8), np.nan), y[:-12]]),
@@ -461,10 +502,10 @@ def run(dest: Path) -> None:
             "daily": _fixed(p_power, "daily", h),
             "distributed": _fixed(p_power, "distributed", h),
             "year_2023": _fixed(p_power, "year", h),
-            "cv_history": _tuned(p_power, "history", h),
-            "cv_index": _tuned(p_power, "index", h),
-            "cv_weather": _tuned(p_power, "weather", h),
-            "cv_thermal": _tuned(p_power, "thermal", h),
+            "cv_history": cv_hist,
+            "cv_index": cv_idx,
+            "cv_weather": cv_wx,
+            "cv_thermal": cv_th,
             "power_paired": _fixed(p_power, "paired", h),
             "era5_hq_paired": _fixed(p_era5_hq, "paired", h),
             "era5_dist_paired": _fixed(p_era5_dist, "paired", h),
@@ -501,8 +542,11 @@ def run(dest: Path) -> None:
                                 "division": div,
                                 "actual": float(y[t, i]),
                                 "point": float(arr[t, i]),
+                                "q05": float(q[i, 0]),
                                 "q10": float(q[i, 1]),
+                                "q25": float(q[i, 2]),
                                 "q50": float(q[i, 3]),
+                                "q75": float(q[i, 4]),
                                 "q90": float(q[i, 5]),
                                 "q95": float(q[i, 6]),
                                 "wis": float(w_cnt[i]),
@@ -514,10 +558,13 @@ def run(dest: Path) -> None:
                             }
                         )
         for base_name in ("history", "index"):
-            dist_rows.extend(_nb2_holdout(p_power, h, base_name))
+            nb_rows, nb_choices = _nb2_holdout(p_power, h, base_name)
+            dist_rows.extend(nb_rows)
+            choice_rows.extend(nb_choices)
 
     pts = pd.DataFrame(point_rows)
     dst = pd.DataFrame(dist_rows)
+    chc = pd.DataFrame(choice_rows)
     windows = [
         ("jan26_nov26", "2026-01"),
         ("nov25_nov26", "2025-11"),
@@ -539,6 +586,7 @@ def run(dest: Path) -> None:
         "holdout_2026_summary": pt_sum,
         "holdout_2026_dist_summary": dt_sum,
         "holdout_2026_paired": paired_df,
+        "holdout_2026_choices": chc,
     }
     dest.mkdir(parents=True, exist_ok=True)
     for key, frame in frames.items():

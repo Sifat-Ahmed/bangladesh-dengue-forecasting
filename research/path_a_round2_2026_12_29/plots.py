@@ -221,7 +221,9 @@ def holdout_plot(out: Path) -> None:
             ("cv_index", PURPLE, ":", "Tuned suitability"),
         ]:
             ax.plot(t, a[key], lw=1.3, ls=line, color=color, label=label)
-        ax.plot(t, n.point, lw=1.3, ls="-.", color=RED, label="NB2 rate (tuned)")
+        ax.plot(
+            t, n.point, lw=1.3, ls="-.", color=RED, label="NB2 rate + climate (tuned)"
+        )
         ax.set_ylim(bottom=0)
         ax.set_xlim(0, 10)
         ax.set_xticks([0, 3, 6, 8, 10], ["Jan 26", "Apr", "Jul", "Sep", "Nov"])
