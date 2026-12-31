@@ -143,11 +143,15 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
         "research/path_a_round2_2026_12_29/test_overlap.py",
         "research/path_a_round2_2026_12_29/test_round2.py",
         "research/path_a_round2_2026_12_29/test_holdout_2026.py",
+        "research/path_a_round2_2026_12_29/test_prepare_holdout.py",
     ]
 
 
 DISCRETE_QUANTILE_COLS = frozenset(
-    {"q05", "q10", "q25", "q50", "q75", "q90", "q95", "width"}
+    {"q05", "q10", "q25", "q50", "q75", "q90", "q95", "width", "max_q95"}
+)
+STRICT_RATE_COLS = frozenset(
+    {"pit", "wis_log", "macro", "coverage", "bias", "delta", "lower", "upper"}
 )
 
 
@@ -171,11 +175,16 @@ def assert_csv_close(
                         f"Boolean column mismatch in {expected_path.name}:{col}"
                     )
             else:
-                col_atol = 1.0 if col in DISCRETE_QUANTILE_COLS else atol
+                if col in DISCRETE_QUANTILE_COLS:
+                    col_rtol, col_atol = 1e-4, 1.0
+                elif col in STRICT_RATE_COLS:
+                    col_rtol, col_atol = 1e-4, 1e-4
+                else:
+                    col_rtol, col_atol = rtol, atol
                 np.testing.assert_allclose(
                     act[col].to_numpy(float),
                     exp[col].to_numpy(float),
-                    rtol=rtol,
+                    rtol=col_rtol,
                     atol=col_atol,
                     equal_nan=True,
                     err_msg=f"Numeric mismatch in {expected_path.name}:{col}",
@@ -274,7 +283,13 @@ def verify_portable_tables(root: Path = ROOT) -> None:
                 if (HERE / name).read_text(encoding="utf8") != text:
                     raise ValueError(f"Manuscript text mismatch: {name}")
 
-    print("Verified all 25 CSVs, manifests, and archived forecast scores.")
+    total_csvs = (
+        len(old["tables"])
+        + len(manifest["outputs"])
+        + len(holdout_manifest["outputs"])
+        + len(r2_manifest["outputs"])
+    )
+    print(f"Verified all {total_csvs} CSVs, manifests, and archived forecast scores.")
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:

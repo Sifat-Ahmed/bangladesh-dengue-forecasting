@@ -115,8 +115,14 @@ def verify() -> None:
                 print(
                     f"Workshop, {len(workshop().split('## References')[0].split())} words including table markup."
                 )
+    total_csvs = (
+        len(old["tables"])
+        + len(manifest["outputs"])
+        + len(holdout_manifest["outputs"])
+        + len(r2_manifest["outputs"])
+    )
     print(
-        "Verified source hashes, 25 CSVs, three manifests, eight graphics, both manuscripts and both PDFs."
+        f"Verified source hashes, {total_csvs} CSVs, four manifests, eight graphics, both manuscripts and both PDFs."
     )
 
 

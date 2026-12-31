@@ -2,7 +2,7 @@
   "inputs": {
     "research/path_a_2026_12_29/tables/manifest.json": "ba76cf34354ae56f725839a06d983b1335392e5db1498142268b54a2620a7f7f",
     "research/path_a_round2_2026_12_29/comparison2.py": "99e5cc20fd8594936366ca3f9562b09efbe957f9547e36d94dd154beb3a59a1b",
-    "research/path_a_round2_2026_12_29/diagnostics_r2.py": "30ecaf766148a94c3d53e9a86bbfb0b1734dc763b98badb4d19c8183ace24845",
+    "research/path_a_round2_2026_12_29/diagnostics_r2.py": "8aa91ddc2cfcf582eefaa11ea49794139322b482fc6eb7a0c4d148584271070e",
     "research/path_a_round2_2026_12_29/evidence/archived_points.csv": "06bc3dbffc7befaf4a350eaee2b4e883adcbcca8324163ae1dffb7e87530603b",
     "research/path_a_round2_2026_12_29/evidence/matched_scores.csv": "2a66acbcc338626bb761001beef4d1f7659a0da939007140549ab74c0f570fe7",
     "research/path_a_round2_2026_12_29/evidence/screen.csv": "fd2d59ecc108a0eb287e1b5e6329c83116c1f12a8b7120f81f83212f421e4638",
@@ -17,7 +17,7 @@
     "research/path_a_round2_2026_12_29/previous.py": "31aeaca6141aaec57e91e2fb952584753720a46d7a3149342fe54cd852d737ac",
     "research/path_a_round2_2026_12_29/references.txt": "0f596abfdd79f06538a13025fbeab049e84adac140d71ba2a2142144eb3461c5",
     "research/path_a_round2_2026_12_29/template.md": "f5a89f3a5ef65ec295e3e12237b08314e923d5f70d0f260a070145d557e7449b",
-    "research/path_a_round2_2026_12_29/test_holdout_2026.py": "12c5525bac225b1d0cf773c81286e6d0f7cc4d3a86ae42d3ec803dee5c1dade1",
+    "research/path_a_round2_2026_12_29/test_holdout_2026.py": "443f986c6c87b88d69f32a96e5317342c9427f3aacb754700976d7b4fa643137",
     "research/path_a_round2_2026_12_29/test_nb_modes.py": "976d166dfd81f5a3eff5aec1482354496e029fd744ce5e555ea45c6825f97929",
     "research/path_a_round2_2026_12_29/test_overlap.py": "20248db810f4dac441f6b53162b17e0393f38e73ff48358c50d59108b1824437",
     "research/path_a_round2_2026_12_29/test_polish.py": "d1d50e3aca6837dd77eeaa6cf95c5c92088ccedebcfa6ce08b7f7b2e9f822469",
@@ -25,7 +25,7 @@
     "research/path_a_round2_2026_12_29/test_prior.py": "99d0afb2686c548a671c2b6a4e5544530e7da2f3be4f21f9758369ff9ec82450",
     "research/path_a_round2_2026_12_29/test_report.py": "2a1a225fbf9302911a94a6fc85d5b8f18a9362deb8092852822fe249e85893f4",
     "research/path_a_round2_2026_12_29/test_round2.py": "6299cbf5290eb18b83d6d5f200a3f412c2a1482d4a58bbaacbd922b090673a6a",
-    "research/path_a_round2_2026_12_29/verify_round2.py": "a588a3c62e59e9cdd81622313c7a2a5485a700df41890726a59c91a1ea95a92c",
+    "research/path_a_round2_2026_12_29/verify_round2.py": "764ea2e468a641c7a603780fc97bde22a5c0836d3fc07a7472fea889d0fb4b3f",
     "research/path_a_round2_2026_12_29/workshop.md": "e4ec8a0c178e9d2f31a82500579161e588c2313090dbc5054a68c321d7aa06a1"
   },
   "outputs": {

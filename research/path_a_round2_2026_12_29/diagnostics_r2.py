@@ -465,6 +465,133 @@ def _calibration_monthly_2026(ext_dist: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _wis_components_and_sensitivity_2026(
+    ext_dist: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Decompose 1-month 2026 ridge count WIS into components and leave-one-unit checks."""
+    d1 = ext_dist[(ext_dist.h == 1) & (ext_dist.month >= "2026-01")].copy()
+    models = (
+        "centered_history",
+        "centered_index",
+        "scaled_history",
+        "scaled_index",
+    )
+
+    def _decompose(df: pd.DataFrame) -> dict[str, float]:
+        y = df["actual"].to_numpy(float)
+        med = np.abs(y - df["q50"].to_numpy(float)) / 7.0
+        wid = np.zeros_like(y)
+        over = np.zeros_like(y)
+        under = np.zeros_like(y)
+        # 50%, 80%, 90% central intervals with alphas 0.50, 0.20, 0.10.
+        for lo_c, hi_c, alpha in (
+            ("q25", "q75", 0.50),
+            ("q10", "q90", 0.20),
+            ("q05", "q95", 0.10),
+        ):
+            lo = df[lo_c].to_numpy(float)
+            hi = df[hi_c].to_numpy(float)
+            wid += (alpha / 7.0) * (hi - lo)
+            over += (2.0 / 7.0) * np.maximum(lo - y, 0.0)
+            under += (2.0 / 7.0) * np.maximum(y - hi, 0.0)
+        return {
+            "median_term": float(med.mean()),
+            "width_term": float(wid.mean()),
+            "overforecast": float(over.mean()),
+            "underforecast": float(under.mean()),
+            "wis": float(df["wis"].mean()),
+            "wis_log": float(df["wis_log"].mean()),
+        }
+
+    comp_map: dict[str, dict[str, float]] = {
+        m: _decompose(d1[d1.model == m]) for m in models
+    }
+    months = sorted(d1.month.unique())
+    m_mat: dict[str, NDArray[np.float64]] = {
+        m: np.asarray(
+            [
+                float(d1[(d1.model == m) & (d1.month == mo)]["wis"].mean())
+                for mo in months
+            ],
+            float,
+        )
+        for m in models
+    }
+    idx3 = _blocks_11(3)
+    uncent_m = m_mat["scaled_index"] - m_mat["scaled_history"]
+    cent_m = m_mat["centered_index"] - m_mat["centered_history"]
+    diff_m = cent_m - uncent_m
+    ranges = {
+        "scaled_delta": tuple(
+            float(v) for v in np.quantile(uncent_m[idx3].mean(axis=1), [0.025, 0.975])
+        ),
+        "centered_delta": tuple(
+            float(v) for v in np.quantile(cent_m[idx3].mean(axis=1), [0.025, 0.975])
+        ),
+        "difference": tuple(
+            float(v) for v in np.quantile(diff_m[idx3].mean(axis=1), [0.025, 0.975])
+        ),
+    }
+
+    cols = (
+        "median_term",
+        "width_term",
+        "overforecast",
+        "underforecast",
+        "wis",
+        "wis_log",
+    )
+    comp_map["scaled_delta"] = {
+        c: comp_map["scaled_index"][c] - comp_map["scaled_history"][c] for c in cols
+    }
+    comp_map["centered_delta"] = {
+        c: comp_map["centered_index"][c] - comp_map["centered_history"][c] for c in cols
+    }
+    comp_map["difference"] = {
+        c: comp_map["centered_delta"][c] - comp_map["scaled_delta"][c] for c in cols
+    }
+
+    comp_rows: list[dict[str, object]] = []
+    for key in (
+        "centered_history",
+        "centered_index",
+        "scaled_history",
+        "scaled_index",
+        "scaled_delta",
+        "centered_delta",
+        "difference",
+    ):
+        lo, hi = ranges.get(key, (np.nan, np.nan))
+        comp_rows.append(
+            {"model": key, **comp_map[key], "lower_3m": lo, "upper_3m": hi}
+        )
+
+    # Leave-one-month-out and leave-one-division-out sensitivity checks.
+    sens_rows: list[dict[str, object]] = []
+    for unit_col, label, values in (
+        ("month", "month", months),
+        ("division", "division", list(DIV)),
+    ):
+        for omitted in values:
+            sub = d1[d1[unit_col] != omitted]
+            u_d = float(sub[sub.model == "scaled_index"]["wis"].mean()) - float(
+                sub[sub.model == "scaled_history"]["wis"].mean()
+            )
+            c_d = float(sub[sub.model == "centered_index"]["wis"].mean()) - float(
+                sub[sub.model == "centered_history"]["wis"].mean()
+            )
+            sens_rows.append(
+                {
+                    "excluded_unit": label,
+                    "omitted": omitted,
+                    "uncentered_delta": u_d,
+                    "centered_delta": c_d,
+                    "difference": c_d - u_d,
+                }
+            )
+    return pd.DataFrame(comp_rows), pd.DataFrame(sens_rows)
+
+
 def _division_2026(ext_pts: pd.DataFrame) -> pd.DataFrame:
     """Rank divisions by Jan-Nov 2026 admissions with 1m history vs suitability errors."""
     p26 = ext_pts[(ext_pts.h == 1) & (ext_pts.month >= "2026-01")]
@@ -507,6 +634,7 @@ def run(dest: Path = NEW) -> None:
         for name in ("history", "index")
     }
 
+    wis_comp, cal_sens = _wis_components_and_sensitivity_2026(ext_dist)
     frames = {
         "r2_matched_windows": _matched_windows_and_contrasts(
             dev_pts, ext_pts, p_power.y
@@ -515,6 +643,8 @@ def run(dest: Path = NEW) -> None:
             p_power.y, fixed_preds, dev_dist, ext_dist
         ),
         "r2_calibration_monthly_2026": _calibration_monthly_2026(ext_dist),
+        "r2_wis_components_2026": wis_comp,
+        "r2_calibration_sensitivity_2026": cal_sens,
         "r2_division_2026": _division_2026(ext_pts),
     }
     dest.mkdir(parents=True, exist_ok=True)
