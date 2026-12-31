@@ -231,10 +231,20 @@ def assert_csv_close(
     if list(exp.columns) != list(act.columns) or len(exp) != len(act):
         raise ValueError(f"CSV shape/schema mismatch in {expected_path.name}")
     has_metric = "metric" in exp.columns
+    has_section = "section" in exp.columns
     is_count_row = (
         exp["metric"].isin({"wis", "median_mae"}).to_numpy(bool)
         if has_metric
-        else np.zeros(len(exp), dtype=bool)
+        else (
+            (exp["section"] == "exact_wis_2026").to_numpy(bool)
+            if has_section and expected_path.name == "r2_resampling_sensitivity.csv"
+            else np.zeros(len(exp), dtype=bool)
+        )
+    )
+    mixed_cols = (
+        {"observed", "resample_mean", "lower", "upper"}
+        if expected_path.name == "r2_resampling_sensitivity.csv"
+        else MIXED_METRIC_COLS
     )
     for col in exp.columns:
         if pd.api.types.is_bool_dtype(exp[col]):
@@ -264,7 +274,9 @@ def assert_csv_close(
                     equal_nan=True,
                     err_msg=f"Discrete quantile mismatch in {expected_path.name}:{col}",
                 )
-            elif col in MIXED_METRIC_COLS and has_metric:
+            elif col in mixed_cols and (
+                has_metric or expected_path.name == "r2_resampling_sensitivity.csv"
+            ):
                 if is_count_row.any():
                     np.testing.assert_allclose(
                         act_arr[is_count_row],
@@ -284,12 +296,8 @@ def assert_csv_close(
                         err_msg=f"Log-scale contrast mismatch in {expected_path.name}:{col}",
                     )
             elif col in COUNT_SCALE_COLS or (
-                expected_path.name in COUNT_INTERVAL_FILES
-                and col in {"lower_3m", "upper_3m", "p025", "p975"}
-                and (
-                    "section" not in exp.columns
-                    or (exp["section"] == "exact_wis_2026").all()
-                )
+                expected_path.name == "r2_wis_components_2026.csv"
+                and col in {"lower_3m", "upper_3m"}
             ):
                 np.testing.assert_allclose(
                     act_arr,

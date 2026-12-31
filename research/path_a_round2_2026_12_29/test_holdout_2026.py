@@ -111,6 +111,31 @@ def test_holdout_tables_choices_and_diagnostics() -> None:
     assert (sens["uncentered_delta"] < 0).all()
     assert (sens["centered_delta"] > 0).all()
 
+    # Verify Round-3 all-leads centering, 10-window residual sensitivity, and circular resampling.
+    all_c = pd.read_csv(NEW / "r2_centering_all_leads.csv")
+    primary6 = all_c[all_c["window"].isin({"dev_2024_2025", "jan_nov_2026"})]
+    assert len(primary6) == 6
+    sign_flips = (primary6["uncentered"] * primary6["centered"] < 0).sum()
+    assert int(sign_flips) == 1
+
+    rw = pd.read_csv(NEW / "r2_residual_windows_2026.csv")
+    assert len(rw) == 10
+    assert (rw["uncentered"] < 0).all()
+    assert (rw["centered"] > 0).all()
+
+    rs = pd.read_csv(NEW / "r2_resampling_sensitivity.csv")
+    circ6 = rs[
+        (rs["section"] == "between_period_circular")
+        & (rs["length"] == 6)
+        & (rs["circular"])
+    ]
+    assert (circ6["lower"] < 0).all() and (circ6["upper"] > 0).all()
+    ex = rs[
+        (rs["section"] == "exact_wis_2026") & (rs["label"] == "change_nonwrap")
+    ].iloc[0]
+    assert int(ex["ordered_draws"]) == 6561
+    assert np.isclose(float(ex["resample_mean"]), 37.09, atol=0.05)
+
     # Verify full-year 2025 exceeds full-year 2024 (102,861 > 101,214).
     mw = pd.read_csv(NEW / "r2_matched_windows.csv")
     y24 = float(

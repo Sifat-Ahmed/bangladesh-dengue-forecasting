@@ -26,9 +26,18 @@ def _macro_log_rmse(actual: A, pred: A) -> float:
 
 
 def _sample_blocks(
-    rng: np.random.Generator, n_months: int, length: int, draws: int
+    rng: np.random.Generator,
+    n_months: int,
+    length: int,
+    draws: int,
+    circular: bool = False,
 ) -> NDArray[np.int64]:
     k = (n_months + length - 1) // length
+    if circular:
+        starts = rng.integers(0, n_months, (draws, k, 1))
+        return ((starts + np.arange(length)) % n_months).reshape(draws, -1)[
+            :, :n_months
+        ]
     starts = rng.integers(0, n_months - length + 1, (draws, k, 1))
     return (starts + np.arange(length)).reshape(draws, -1)[:, :n_months]
 
@@ -592,6 +601,281 @@ def _wis_components_and_sensitivity_2026(
     return pd.DataFrame(comp_rows), pd.DataFrame(sens_rows)
 
 
+def _centering_all_leads(
+    dev_dist: pd.DataFrame, ext_dist: pd.DataFrame
+) -> pd.DataFrame:
+    """Compare uncentered vs centered ridge count/log WIS across all leads and windows."""
+    all_dist = pd.concat(
+        [
+            dev_dist[["h", "model", "month", "division", "wis", "wis_log"]],
+            ext_dist[["h", "model", "month", "division", "wis", "wis_log"]],
+        ],
+        ignore_index=True,
+    )
+    windows = [
+        ("dev_2024_2025", "2024-01", "2025-10"),
+        ("jan_nov_2026", "2026-01", "2026-11"),
+        ("jan_aug_2026", "2026-01", "2026-08"),
+        ("sep_nov_2026", "2026-09", "2026-11"),
+        ("nov25_nov26", "2025-11", "2026-11"),
+    ]
+    rows: list[dict[str, object]] = []
+    for wname, start, end in windows:
+        sub = all_dist[(all_dist.month >= start) & (all_dist.month <= end)]
+        n_months = int(sub["month"].nunique())
+        for h in (1, 2, 3):
+            g = sub[sub.h == h]
+            su = float(g[g.model == "scaled_index"]["wis"].mean()) - float(
+                g[g.model == "scaled_history"]["wis"].mean()
+            )
+            sc = float(g[g.model == "centered_index"]["wis"].mean()) - float(
+                g[g.model == "centered_history"]["wis"].mean()
+            )
+            lu = float(g[g.model == "scaled_index"]["wis_log"].mean()) - float(
+                g[g.model == "scaled_history"]["wis_log"].mean()
+            )
+            lc = float(g[g.model == "centered_index"]["wis_log"].mean()) - float(
+                g[g.model == "centered_history"]["wis_log"].mean()
+            )
+            rows.append(
+                {
+                    "window": wname,
+                    "start": start,
+                    "end": end,
+                    "h": h,
+                    "months": n_months,
+                    "uncentered": su,
+                    "centered": sc,
+                    "change": sc - su,
+                    "uncentered_log": lu,
+                    "centered_log": lc,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def _residual_windows_2026(y: A, fixed_preds: dict[tuple[str, int], A]) -> pd.DataFrame:
+    """Evaluate 1-month 2026 ridge WIS reversal across 10 residual window lengths (6-24m)."""
+    targets = [i for i, m in enumerate(MONTHS_EXT) if "2026-01" <= m <= "2026-11"]
+    p_hist = fixed_preds[("history", 1)]
+    p_idx = fixed_preds[("index", 1)]
+    rows: list[dict[str, object]] = []
+    for win_len in (6, 9, 10, 11, 12, 13, 14, 15, 18, 24):
+        scores: dict[tuple[str, bool], list[float]] = {
+            (m, c): [] for m in ("history", "index") for c in (False, True)
+        }
+        for t in targets:
+            stop = t  # h = 1 -> t - h + 1 = t
+            cal = slice(max(18, stop - win_len), stop)
+            for name, p in (("history", p_hist), ("index", p_idx)):
+                e = np.log1p(y[cal]) - np.log1p(p[cal])
+                scales = np.sqrt(
+                    ((e**2).sum(axis=0) + 6 * np.mean(e**2)) / (len(e) + 6)
+                )
+                scales = np.maximum(scales, 1e-8)
+                normalized = (e / scales).ravel()
+                for center in (False, True):
+                    if center:
+                        shift = np.quantile(normalized, 0.5, method="inverted_cdf")
+                        e_adj = (normalized[:, None] - shift) * scales
+                    else:
+                        e_adj = normalized[:, None] * scales
+                    samples = np.maximum(0.0, np.expm1(np.log1p(p[t]) + e_adj))
+                    if center:
+                        samples = np.where(np.abs(e_adj) <= TIE_TOL, p[t], samples)
+                    q = np.quantile(samples, Q, axis=0, method="inverted_cdf").T
+                    scores[(name, center)].extend(wis(y[t], q, log=False).tolist())
+        uncent = float(np.mean(scores[("index", False)])) - float(
+            np.mean(scores[("history", False)])
+        )
+        cent = float(np.mean(scores[("index", True)])) - float(
+            np.mean(scores[("history", True)])
+        )
+        rows.append(
+            {
+                "residual_window_months": win_len,
+                "uncentered": uncent,
+                "centered": cent,
+                "shift": cent - uncent,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _resampling_sensitivity(
+    dev_pts: pd.DataFrame, ext_pts: pd.DataFrame, ext_dist: pd.DataFrame
+) -> pd.DataFrame:
+    """Compute circular block sensitivity, exact 6561/14641 WIS draws, and index vs imputed."""
+    all_pts = pd.concat(
+        [
+            dev_pts[["h", "model", "month", "division", "actual", "point"]],
+            ext_pts[["h", "model", "month", "division", "actual", "point"]],
+        ],
+        ignore_index=True,
+    )
+    rows: list[dict[str, object]] = []
+
+    # 1. Circular vs non-wrapping between-period shifts (leads 1-3, lengths 3 and 6).
+    for h in (1, 2, 3):
+        sh_dev = all_pts[
+            (all_pts.h == h)
+            & (all_pts.month >= "2024-01")
+            & (all_pts.month <= "2025-10")
+        ]
+        sh_26 = all_pts[(all_pts.h == h) & (all_pts.month >= "2026-01")]
+
+        def _sq(frame: pd.DataFrame, mod: str) -> A:
+            p = (
+                frame[frame.model == mod]
+                .pivot(index="month", columns="division", values="point")[list(DIV)]
+                .to_numpy(float)
+            )
+            y = (
+                frame[frame.model == mod]
+                .pivot(index="month", columns="division", values="actual")[list(DIV)]
+                .to_numpy(float)
+            )
+            return (np.log1p(p) - np.log1p(y)) ** 2
+
+        ea_d, eb_d = _sq(sh_dev, "index"), _sq(sh_dev, "history")
+        ea_26, eb_26 = _sq(sh_26, "index"), _sq(sh_26, "history")
+        obs = float(
+            np.sqrt(ea_26.mean(axis=0)).mean() - np.sqrt(eb_26.mean(axis=0)).mean()
+        ) - float(np.sqrt(ea_d.mean(axis=0)).mean() - np.sqrt(eb_d.mean(axis=0)).mean())
+        for length in (3, 6):
+            for circular in (False, True):
+                rng = np.random.default_rng(791)
+                i24 = _sample_blocks(rng, 12, length, 20000, circular=circular)
+                i25 = _sample_blocks(rng, 10, length, 20000, circular=circular) + 12
+                i_dev = np.concatenate([i24, i25], axis=1)
+                i_26 = _sample_blocks(rng, 11, length, 20000, circular=circular)
+                d_dev = np.sqrt(ea_d[i_dev].mean(axis=1)).mean(axis=1) - np.sqrt(
+                    eb_d[i_dev].mean(axis=1)
+                ).mean(axis=1)
+                d_26 = np.sqrt(ea_26[i_26].mean(axis=1)).mean(axis=1) - np.sqrt(
+                    eb_26[i_26].mean(axis=1)
+                ).mean(axis=1)
+                diffs = d_26 - d_dev
+                lo, hi = np.quantile(diffs, [0.025, 0.975])
+                rows.append(
+                    {
+                        "section": "between_period_circular",
+                        "label": f"h{h}_len{length}_{'circ' if circular else 'nonwrap'}",
+                        "h": h,
+                        "length": length,
+                        "circular": circular,
+                        "ordered_draws": 20000,
+                        "observed": obs,
+                        "resample_mean": float(diffs.mean()),
+                        "lower": float(lo),
+                        "upper": float(hi),
+                    }
+                )
+
+    # 2. Exact enumeration of 3-month block draws for 1-month 2026 WIS contrast.
+    d1 = ext_dist[(ext_dist.h == 1) & (ext_dist.month >= "2026-01")]
+    months26 = sorted(d1.month.unique())
+    m_uncent = np.asarray(
+        [
+            float(d1[(d1.month == m) & (d1.model == "scaled_index")]["wis"].mean())
+            - float(d1[(d1.month == m) & (d1.model == "scaled_history")]["wis"].mean())
+            for m in months26
+        ],
+        float,
+    )
+    m_cent = np.asarray(
+        [
+            float(d1[(d1.month == m) & (d1.model == "centered_index")]["wis"].mean())
+            - float(
+                d1[(d1.month == m) & (d1.model == "centered_history")]["wis"].mean()
+            )
+            for m in months26
+        ],
+        float,
+    )
+    m_chg = m_cent - m_uncent
+    for circular in (False, True):
+        n_starts = 11 if circular else 9
+        grid = np.indices((n_starts, n_starts, n_starts, n_starts)).reshape(4, -1).T
+        blocks = ((grid[:, :, None] + np.arange(3)) % 11).reshape(-1, 12)[:, :11]
+        for cname, vec in (
+            ("uncentered", m_uncent),
+            ("centered", m_cent),
+            ("change", m_chg),
+        ):
+            draws = vec[blocks].mean(axis=1)
+            lo, hi = np.quantile(draws, [0.025, 0.975])
+            rows.append(
+                {
+                    "section": "exact_wis_2026",
+                    "label": f"{cname}_{'circ' if circular else 'nonwrap'}",
+                    "h": 1,
+                    "length": 3,
+                    "circular": circular,
+                    "ordered_draws": len(draws),
+                    "observed": float(vec.mean()),
+                    "resample_mean": float(draws.mean()),
+                    "lower": float(lo),
+                    "upper": float(hi),
+                }
+            )
+
+    # 3. Direct current weather (index) minus prior-year weather substitution (imputed).
+    for period, start, end in (
+        ("dev_2024_2025", "2024-01", "2025-10"),
+        ("jan_nov_2026", "2026-01", "2026-11"),
+    ):
+        sub = all_pts[(all_pts.month >= start) & (all_pts.month <= end)]
+        for h in (1, 2, 3):
+            sh = sub[sub.h == h]
+            p_idx = (
+                sh[sh.model == "index"]
+                .pivot(index="month", columns="division", values="point")[list(DIV)]
+                .to_numpy(float)
+            )
+            p_imp = (
+                sh[sh.model == "imputed"]
+                .pivot(index="month", columns="division", values="point")[list(DIV)]
+                .to_numpy(float)
+            )
+            act = (
+                sh[sh.model == "index"]
+                .pivot(index="month", columns="division", values="actual")[list(DIV)]
+                .to_numpy(float)
+            )
+            ea = (np.log1p(p_idx) - np.log1p(act)) ** 2
+            eb = (np.log1p(p_imp) - np.log1p(act)) ** 2
+            obs = float(
+                np.sqrt(ea.mean(axis=0)).mean() - np.sqrt(eb.mean(axis=0)).mean()
+            )
+            rng = np.random.default_rng(791)
+            if period == "dev_2024_2025":
+                i24 = _sample_blocks(rng, 12, 3, 20000)
+                i25 = _sample_blocks(rng, 10, 3, 20000) + 12
+                idx = np.concatenate([i24, i25], axis=1)
+            else:
+                idx = _sample_blocks(rng, 11, 3, 20000)
+            draws = np.sqrt(ea[idx].mean(axis=1)).mean(axis=1) - np.sqrt(
+                eb[idx].mean(axis=1)
+            ).mean(axis=1)
+            lo, hi = np.quantile(draws, [0.025, 0.975])
+            rows.append(
+                {
+                    "section": "index_vs_imputed",
+                    "label": f"{period}_h{h}",
+                    "h": h,
+                    "length": 3,
+                    "circular": False,
+                    "ordered_draws": 20000,
+                    "observed": obs,
+                    "resample_mean": float(draws.mean()),
+                    "lower": float(lo),
+                    "upper": float(hi),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def _division_2026(ext_pts: pd.DataFrame) -> pd.DataFrame:
     """Rank divisions by Jan-Nov 2026 admissions with 1m history vs suitability errors."""
     p26 = ext_pts[(ext_pts.h == 1) & (ext_pts.month >= "2026-01")]
@@ -645,6 +929,11 @@ def run(dest: Path = NEW) -> None:
         "r2_calibration_monthly_2026": _calibration_monthly_2026(ext_dist),
         "r2_wis_components_2026": wis_comp,
         "r2_calibration_sensitivity_2026": cal_sens,
+        "r2_centering_all_leads": _centering_all_leads(dev_dist, ext_dist),
+        "r2_residual_windows_2026": _residual_windows_2026(p_power.y, fixed_preds),
+        "r2_resampling_sensitivity": _resampling_sensitivity(
+            dev_pts, ext_pts, ext_dist
+        ),
         "r2_division_2026": _division_2026(ext_pts),
     }
     dest.mkdir(parents=True, exist_ok=True)
