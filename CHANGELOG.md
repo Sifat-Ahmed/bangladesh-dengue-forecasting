@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — Simple forecasting baselines & editorial pre-submission hardening — 2027-01-01
+
+- Added `research/path_a_round2_2026_12_29/baselines.py` and `test_baselines.py` evaluating strictly origin-available persistence, seasonal-naïve, expanding log-scale monthly climatology, and expanding count-scale monthly climatology baselines on the exact same 2024–2025 development (22 months) and 2026 retrospective (11 months) targets, horizons (1–3 months), point metrics, and median-centered empirical residual WIS distributions.
+- Generated hash-locked `r2_simple_baselines.csv` and `r2_simple_baselines_paired.csv` (paired 3-month block contrasts), expanding total verified outputs to 37 CSVs across 106 passing tests.
+- Aligned `README.md` and `CITATION.cff` with standardized model terminology (`history-only`, `suitability-assisted`, `auxiliary-weather`, `conventional-weather`) and complete co-author metadata.
+
 ## Third-round verification hardening & sensitivity diagnostics — 2026-12-31
 
 - Tightened `assert_csv_close()` in `scripts/reproduce_all.py` to enforce exact equality on key/count/observation columns and `1e-4` tolerances on continuous scores and log-scale contrasts, while scoping looser tolerances strictly to count-scale admission rows and discrete integer quantiles (closes `#14`).

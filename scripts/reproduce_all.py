@@ -144,6 +144,7 @@ def pytest_args(py: str, root: Path = ROOT) -> list[str]:
         "research/path_a_round2_2026_12_29/test_round2.py",
         "research/path_a_round2_2026_12_29/test_holdout_2026.py",
         "research/path_a_round2_2026_12_29/test_prepare_holdout.py",
+        "research/path_a_round2_2026_12_29/test_baselines.py",
     ]
 
 
@@ -408,7 +409,8 @@ def verify_portable_tables(root: Path = ROOT) -> None:
 
     r2_manifest = json.loads((new / "r2_manifest.json").read_text(encoding="utf8"))
     verify_digests(
-        HERE, {"diagnostics_r2.py": r2_manifest["inputs"]["diagnostics_r2.py"]}
+        HERE,
+        {k: v for k, v in r2_manifest["inputs"].items() if k.endswith(".py")},
     )
     verify_digests(
         new, {"holdout_manifest.json": r2_manifest["inputs"]["holdout_manifest.json"]}

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from baselines import evaluate_simple_baselines
 from comparison2 import TIE_TOL
 from holdout_2026 import MONTHS_EXT, _blocks_11, _fixed, load_extended
 from numpy.typing import NDArray
@@ -919,6 +920,7 @@ def run(dest: Path = NEW) -> None:
     }
 
     wis_comp, cal_sens = _wis_components_and_sensitivity_2026(ext_dist)
+    base_summary, base_paired = evaluate_simple_baselines(p_power.y, fixed_preds)
     frames = {
         "r2_matched_windows": _matched_windows_and_contrasts(
             dev_pts, ext_pts, p_power.y
@@ -935,6 +937,8 @@ def run(dest: Path = NEW) -> None:
             dev_pts, ext_pts, ext_dist
         ),
         "r2_division_2026": _division_2026(ext_pts),
+        "r2_simple_baselines": base_summary,
+        "r2_simple_baselines_paired": base_paired,
     }
     dest.mkdir(parents=True, exist_ok=True)
     for key, frame in frames.items():
@@ -944,6 +948,7 @@ def run(dest: Path = NEW) -> None:
 
     manifest = {
         "inputs": {
+            "baselines.py": _sha256(HERE / "baselines.py"),
             "diagnostics_r2.py": _sha256(HERE / "diagnostics_r2.py"),
             "holdout_manifest.json": _sha256(dest / "holdout_manifest.json"),
         },
