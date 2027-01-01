@@ -63,7 +63,10 @@ def verify() -> None:
     digests(HERE, holdout_manifest["inputs"])
     digests(new, holdout_manifest["outputs"])
     r2_manifest = json.loads((new / "r2_manifest.json").read_text())
-    digests(HERE, {"diagnostics_r2.py": r2_manifest["inputs"]["diagnostics_r2.py"]})
+    digests(
+        HERE,
+        {k: v for k, v in r2_manifest["inputs"].items() if k.endswith(".py")},
+    )
     digests(
         new, {"holdout_manifest.json": r2_manifest["inputs"]["holdout_manifest.json"]}
     )

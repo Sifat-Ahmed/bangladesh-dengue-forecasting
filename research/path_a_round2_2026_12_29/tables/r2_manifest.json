@@ -1,6 +1,7 @@
 {
   "inputs": {
-    "diagnostics_r2.py": "931c2426b3ba7b73c808d7d11ebfe837f36ee381f09ee459bef71d2be0262310",
+    "baselines.py": "1b3e08e4711c6a1f18a395d61209f1ced0d5e2d7508f03dd3ddc9db130b5b91e",
+    "diagnostics_r2.py": "0477ca679d21d3ea371ace0f1a41db3371845f8654ca33b5b7160fcd99748364",
     "holdout_manifest.json": "580d4951c495d134c43a0f69d4ea5236131d8180c2b22655c01817d2f469fb8e"
   },
   "outputs": {
@@ -12,6 +13,8 @@
     "r2_matched_windows.csv": "1061fe560d2855325289afa6abd876d4b97305aab92ded201710a15258935825",
     "r2_resampling_sensitivity.csv": "00f257546b61182f7f002bafbb48e024426527a7a86f3e8c53abab2c093cdc45",
     "r2_residual_windows_2026.csv": "c9fddd4dc91e8049c43e2b3f00badce72cf10feb1ecd129fa1c573938ef7d7f9",
+    "r2_simple_baselines.csv": "1cd2ab14c24ddae5552011ab54b9bc04ef20c11f15c0b9bb5ba619abd4a0d739",
+    "r2_simple_baselines_paired.csv": "27b9113e5c28bae05b33f0498e94727cd4d05c94a05bb1c1cb847af33844fb62",
     "r2_wis_components_2026.csv": "d5f63a11f85e117897298f36e947dca03eeacccd7a1ed23a1b99841927c2e551"
   }
 }
